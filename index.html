@@ -175,6 +175,30 @@ footer { border-top:1px solid var(--border); }
  .header-end { gap:8px; }
  .header-inner { gap:7px; }
 }
+
+/* Section 3 — professional impact */
+.impact-section {padding:66px 0 76px;border-top:1px solid var(--border);}
+.impact-metrics,.impact-scale {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px;}
+.impact-metric strong {display:block;color:var(--accent);font-size:clamp(32px,4vw,52px);letter-spacing:-.06em;line-height:1.1;}
+.impact-metric p,.impact-scale p {margin:7px 0 0;color:var(--body);font-size:13px;}
+.impact-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;}
+.impact-card {grid-column:span 2;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s;}
+.impact-card:hover {border-color:var(--accent);transform:translateY(-2px);}
+.impact-card.featured {grid-column:span 3;}
+.impact-card.ai {grid-column:1/-1;}
+.impact-badge {align-self:flex-start;color:var(--accent);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.impact-card h3 {font-size:21px;line-height:1.25;letter-spacing:-.03em;margin:0;}
+.impact-card p {color:var(--body);font-size:14px;margin:0;}
+.impact-card .outcome {margin-top:auto;padding-top:12px;border-top:1px solid var(--border);color:var(--text);font-size:13px;}
+.impact-number {font-size:28px;font-weight:750;color:var(--accent);letter-spacing:-.04em;}
+.impact-bars {display:grid;gap:7px;margin:6px 0;}
+.impact-bars div {font-size:12px;color:var(--body);}
+.impact-bars span {display:block;height:7px;background:var(--accent);border-radius:6px;margin-top:4px;}
+.impact-scale {grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0;}
+.impact-scale strong {font-size:26px;color:var(--accent);letter-spacing:-.04em;}
+.impact-note {font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;}
+@media(max-width:760px){.impact-section{padding:42px 0 46px}.impact-metrics,.impact-scale{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-grid{grid-template-columns:1fr}.impact-card,.impact-card.featured,.impact-card.ai{grid-column:1/-1}header nav{flex-wrap:wrap;justify-content:center;gap:5px 12px;}}
+
 </style>
 </head>
 <body>
@@ -183,7 +207,7 @@ footer { border-top:1px solid var(--border); }
   <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="Mahesh Choudhary, home"><span class="brand-mark" aria-hidden="true">MC.</span><span class="brand-name">Mahesh Choudhary</span></a>
     <div class="header-end">
-      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a></nav>
+      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a></nav>
       <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to light theme"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
     </div>
   </div>
@@ -281,7 +305,31 @@ footer { border-top:1px solid var(--border); }
       </div>
     </div>
   </section>
-  <!-- Future sections: impact, expertise, projects, AI, professional journey and contact. -->
+  <section class="impact-section" id="impact" aria-labelledby="impact-title">
+    <div class="wrap">
+      <p class="eyebrow">Business impact &amp; achievements</p>
+      <div class="section-heading"><h2 id="impact-title">Real solutions. Measurable impact.</h2><p>Professional solutions delivered across business functions, combining analytical thinking, automation and decision support.</p></div>
+      <div class="impact-metrics">
+        <div class="card impact-metric"><strong>25%</strong><p>Sales growth in fast-moving categories that my recommendations contributed to</p></div>
+        <div class="card impact-metric"><strong>70%</strong><p>Reduction in diamond pricing turnaround time</p></div>
+        <div class="card impact-metric"><strong>~30%</strong><p>Estimated productivity improvement with AI-assisted workflows</p></div>
+      </div>
+      <div class="impact-grid">
+        <article class="card impact-card featured"><span class="impact-badge">Professional solution</span><h3>Diamond pricing automation</h3><div class="impact-number">5 days → 1.5 days</div><p>Automated the pricing workflow and streamlined price adjustments to support production prioritization.</p><div class="impact-bars" aria-label="Before: five days. After: one and a half days."><div>Before · 5 days<span style="width:100%;opacity:.45"></span></div><div>After · 1.5 days<span style="width:30%"></span></div></div><p class="outcome"><b>Business value:</b> Faster pricing decisions and shorter turnaround.</p></article>
+        <article class="card impact-card featured"><span class="impact-badge">Professional solution</span><h3>Inventory intelligence &amp; production planning</h3><div class="impact-number">+25% sales growth</div><p>Analyzed demand, stock and manufacturing requirements to identify shortages and recommend timely replenishment.</p><p class="outcome"><b>Business value:</b> Contributed to sales growth in fast-moving categories and supported decisions on what to produce, how much and when.</p></article>
+        <article class="card impact-card "><span class="impact-badge">Professional solution</span><h3>Automated customer sales reporting</h3><div class="impact-number">3,000+ customers · 5 min</div><p>Automated salesperson-wise sales report generation covering more than 3,000 customers.</p><p class="outcome"><b>Business value:</b> Timely access to customer and sales intelligence.</p></article>
+        <article class="card impact-card "><span class="impact-badge">Professional solution</span><h3>Diamond yield optimization tool</h3><div class="impact-number">Top 3 plans</div><p>Developed a planning utility to identify optimal pairs, evaluate alternative plans and rank the top three options by potential rough-to-polished yield.</p><p class="outcome"><b>Business value:</b> Supports manufacturing decisions and yield optimization.</p></article>
+        <article class="card impact-card "><span class="impact-badge">Professional solution</span><h3>Digital CAD design library</h3><div class="impact-number">Centralized search</div><p>Developed a searchable library to organize CAD designs and simplify retrieval through a centralized interface.</p><p class="outcome"><b>Business value:</b> Faster design discovery and improved accessibility.</p></article>
+        <article class="card impact-card ai"><span class="impact-badge">Professional solution</span><h3>AI-enhanced solution development</h3><div class="impact-number">~30% estimated productivity gain</div><p>Integrated AI-assisted development, troubleshooting and analytical exploration into tool delivery, with independent validation of outputs.</p><p class="outcome"><b>Business value:</b> Accelerated solution development while retaining analytical ownership.</p></article>
+      </div>
+      <div class="impact-scale">
+        <div class="card"><strong>10+</strong><p>Dashboards developed</p></div><div class="card"><strong>10+</strong><p>Utility tools developed</p></div><div class="card"><strong>200K+</strong><p>Transaction records handled</p></div><div class="card"><strong>5</strong><p>Branches analyzed</p></div>
+      </div>
+      <p class="card-kicker">Cross-functional experience</p><p>Production · Planning · Design · Sales · Data Management</p>
+      <p class="impact-note">These professional solutions were developed during employment. To respect organizational confidentiality and intellectual property, proprietary source code, internal datasets and live systems are not publicly shared. These summaries highlight my contributions and reported business outcomes. The AI productivity figure is an estimate.</p>
+    </div>
+  </section>
+  <!-- Future sections: expertise, projects, AI, professional journey and contact. -->
 </main>
 <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Mahesh Choudhary</span><a href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
 <script>
