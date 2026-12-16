@@ -1,13 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mahesh Choudhary | Data Analyst</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mahesh Choudhary — Data Analyst focused on business intelligence, decision support and AI-enhanced analytics.">
+<meta name="theme-color" content="#0b1019">
+<title>Mahesh Choudhary | Data Analyst &amp; Business Intelligence</title>
+<script>
+try {
+  const saved = localStorage.getItem('mc-theme');
+  if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+} catch (_) {}
+</script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1019; --panel: #121b29; --panel2: #0e1723; --border: #263345;
+  --text: #f2f5fa; --body: #b8c3d1; --muted: #94a6ba;
+  --accent: #82def1; --accent2: #c7d9fc; --button: #91e3f2; --button-text: #08212a;
+  --header: rgba(11,16,25,.92); --grid: rgba(130,222,241,.055); --shadow: 0 20px 70px rgba(1,6,15,.32);
+  --page: 1200px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f8fc; --panel: #fff; --panel2: #edf3f8; --border: #d8e2ec;
+  --text: #122136; --body: #45556a; --muted: #54677e;
+  --accent: #096a7d; --accent2: #385d96; --button: #096a7d; --button-text: white;
+  --header: rgba(245,248,252,.94); --grid: rgba(9,106,125,.05); --shadow: 0 20px 65px rgba(35,60,90,.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+[hidden] { display:none !important; }
+.wrap { max-width: var(--page); margin: 0 auto; width: calc(100% - 112px); }
+.skip { position: absolute; top: -70px; left: 20px; padding: 12px 20px; background: var(--button); color: var(--button-text); z-index: 10; }
+.skip:focus { top: 10px; }
+header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--border); background: var(--header); backdrop-filter: blur(16px); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 77px; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 650; letter-spacing: -.02em; white-space: nowrap; }
+.brand-mark { display:grid; place-items:center; width: 38px; height: 38px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; color: var(--accent); font-weight: 800; font-size: 14px; letter-spacing: -.08em; }
+.header-end, nav { display:flex; align-items:center; gap: 30px; }
+nav a { font-size: 13px; font-weight: 600; color: var(--body); transition: color .2s; }
+nav a:hover { color: var(--accent); }
+.theme-button { cursor: pointer; display:flex; align-items:center; gap: 9px; border: 1px solid var(--border); background: var(--panel); border-radius: 10px; color: var(--text); padding: 9px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.theme-button:hover { border-color: var(--accent); }
+.theme-symbol { font-size: 19px; line-height: 1; }
+main { overflow: hidden; }
+.hero { position:relative; padding: 81px 0 51px; }
+.hero::before { content:""; position:absolute; inset:0; pointer-events:none; background: radial-gradient(ellipse at 75% 25%, var(--grid), transparent 60%); }
+.hero-grid { position:relative; display:grid; grid-template-columns: minmax(0,1.37fr) minmax(0,1fr); gap: 54px; align-items: center; }
+.eyebrow { display: flex; align-items: center; gap: 11px; font-size: 12px; letter-spacing:.16em; font-weight: 700; color: var(--accent); margin: 0 0 20px; text-transform: uppercase; }
+.eyebrow::before { content:""; display:block; width:24px; height:2px; background:var(--accent); }
+h1 { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: clamp(48px,5.15vw,79px); line-height:1.02; letter-spacing:-.067em; margin: 0 0 23px; font-weight:730; }
+h1 span { display:block; color:var(--accent); margin-top: 5px; }
+.role { font-size: 15px; color:var(--text); font-weight:650; letter-spacing:-.01em; margin: 0 0 18px; }
+.intro { font-size: 17px; color:var(--body); max-width: 565px; margin: 0 0 29px; line-height:1.8; }
+.actions { display:flex; flex-wrap:wrap; gap: 12px; align-items:center; }
+.btn { min-height: 48px; display:inline-flex; align-items:center; justify-content:center; gap:18px; padding: 12px 19px; border-radius: 9px; font-weight: 700; font-size:13px; border:1px solid var(--border); transition:transform .2s, border-color .2s; }
+.btn:hover { transform: translateY(-2px); border-color:var(--accent); }
+.primary { background:var(--button); border-color:var(--button); color:var(--button-text); }
+.secondary { background:var(--panel); color:var(--text); }
+.small-note { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:12px; margin:22px 0 0; }
+.small-note span { width:7px; height:7px; background:var(--accent); border-radius: 100%; }
+.bento { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.card { min-width:0; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:22px; }
+.decision { grid-column:1/-1; overflow:hidden; position:relative; padding:24px; box-shadow:var(--shadow); background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size: 32px 32px; }
+.decision-top { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+.card-kicker { font-size:11px; letter-spacing:.12em; font-weight:700; text-transform:uppercase; color:var(--muted); margin:0 0 4px; }
+.decision h2 { font-size:23px; line-height:1.24; letter-spacing:-.04em; margin:0; }
+.profile-portrait { width:58px; height:58px; border-radius:14px; flex:0 0 auto; display:grid; place-items:center; border:1px solid var(--border); background:var(--panel2); color:var(--accent); font-size:22px; font-weight:750; letter-spacing:-.08em; overflow:hidden; }
+.profile-portrait img { width:100%; height:100%; object-fit:cover; }
+.workflow { display:grid; gap:8px; margin-top:23px; }
+.step { display:grid; grid-template-columns:38px 1fr; align-items:center; gap:12px; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:11px 13px; }
+.step-icon { display:grid; place-items:center; width:34px; height:34px; border-radius:8px; background:var(--grid); color:var(--accent); font-size:18px; font-weight:700; }
+.step strong { font-size:14px; display:block; line-height:1.3; }
+.step small { font-size:11px; color:var(--muted); display:block; line-height:1.45; margin-top:3px; }
+.step.final { border-color:var(--accent); }
+.mini { min-height:120px; display:flex; flex-direction:column; justify-content:center; }
+.mini b { display:block; font-size:clamp(18px,2.1vw,29px); line-height:1.1; letter-spacing:-.045em; color:var(--accent); margin-bottom:8px; }
+.mini p { font-size:12px; color:var(--body); margin:0; }
+.toolkit { position:relative; padding: 0 0 49px; }
+.toolkit-inner { display:grid; grid-template-columns: 1.05fr repeat(4,1fr); align-items:stretch; border:1px solid var(--border); border-radius:16px; overflow:hidden; background:var(--panel); }
+.tools-heading { padding:20px 23px; display:flex; flex-direction:column; justify-content:center; }
+.tools-heading h2 { font-size:14px; margin:0 0 2px; letter-spacing:-.02em; }
+.tools-heading span { font-size:11px; color:var(--muted); }
+.tool { padding:20px 17px; display:flex; align-items:center; gap:11px; border-left:1px solid var(--border); }
+.tool-symbol { width:34px; height:34px; border-radius:8px; display:grid; place-items:center; flex:0 0 auto; font-weight:800; font-size:16px; }
+.excel { color:#c9f8d8; background:#175b38; }
+.sheets { color:#d6fae3; background:#197246; }
+.powerbi { color:#382807; background:#f4ce61; }
+.looker { color:#e2edff; background:#3464b5; }
+.tool strong { font-size:13px; display:block; line-height:1.3; }
+.tool small { font-size:11px; color:var(--muted); display:block; margin-top:3px; line-height:1.35; }
+footer { border-top:1px solid var(--border); }
+.footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; padding:20px 0; font-size:12px; color:var(--muted); }
+.footer-inner a:hover { color:var(--accent); }
+@media(max-width:1100px) {
+ .wrap { width:calc(100% - 64px); }
+ .hero-grid { gap:30px; }
+ .toolkit-inner { grid-template-columns:repeat(4,1fr); }
+ .tools-heading { grid-column:1/-1; border-bottom:1px solid var(--border); }
+ .tool:nth-child(2) { border-left:0; }
+}
+@media(max-width:760px) {
+ .wrap { width:calc(100% - 36px); }
+ .header-inner { min-height:66px; gap:10px; }
+ .header-end { gap:12px; }
+ nav { gap:14px; }
+ nav a { font-size:12px; }
+ .brand { font-size:12px; gap:8px; }
+ .brand-mark { width:32px; height:32px; font-size:12px; }
+ .brand-name { display:none; }
+ .theme-button { padding:8px 9px; }
+ .hero { padding:48px 0 30px; }
+ .hero-grid { grid-template-columns:1fr; gap:30px; }
+ h1 { font-size: clamp(44px,10vw,65px); }
+ .intro { font-size:16px; }
+ .toolkit-inner { grid-template-columns:repeat(2,1fr); }
+ .tool { padding:16px 14px; border-top:1px solid var(--border); }
+ .tool:nth-child(2), .tool:nth-child(3) { border-top:0; }
+ .tool:nth-child(4) { border-left:0; }
+ .toolkit { padding-bottom:30px; }
+}
+@media(max-width:390px) {
+ .wrap { width:calc(100% - 28px); }
+ nav { gap:11px; }
+ .theme-label { display:none; }
+ .theme-button { min-width:36px; justify-content:center; }
+ .card { padding:17px; }
+ .tool { gap:8px; }
+ .tool-symbol { width:29px; height:29px; font-size:14px; }
+}
+@media(prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+</style>
 </head>
 <body>
-    <h1>Mahesh Choudhary</h1>
-    <h2>Data Analyst | Business Intelligence & Decision Support</h2>
-    <p>My professional portfolio is currently under development.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="Mahesh Choudhary, home"><span class="brand-mark" aria-hidden="true">MC.</span><span class="brand-name">Mahesh Choudhary</span></a>
+    <div class="header-end">
+      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a></nav>
+      <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to light theme"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Hi, I'm Mahesh Choudhary</p>
+        <h1 id="hero-title">Beyond Analytics.<span>Driving Decisions.</span></h1>
+        <p class="role">Data Analyst &nbsp;·&nbsp; Business Intelligence &nbsp;·&nbsp; AI-Enhanced Analytics</p>
+        <p class="intro">I transform complex data into actionable business intelligence, build decision-support systems and leverage AI and automation to deliver smarter, faster and more effective business solutions.</p>
+        <div class="actions">
+          <a class="btn primary" href="#approach" id="work-link">Explore my approach <span aria-hidden="true">↘</span></a>
+          <a class="btn secondary" href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" id="resume-link" hidden>Download resume <span aria-hidden="true">↓</span></a>
+          <a class="btn secondary" id="contact-link" hidden>Let's connect <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="small-note"><span aria-hidden="true"></span> Experience in sales, inventory and operational planning</p>
+      </div>
+      <div class="bento" id="approach">
+        <article class="card decision" aria-labelledby="decision-title">
+          <div class="decision-top">
+            <div>
+              <p class="card-kicker">My analytical approach</p>
+              <h2 id="decision-title">From insight to action.</h2>
+            </div>
+            <div class="profile-portrait" id="portrait" aria-label="Mahesh Choudhary"><span>MC.</span></div>
+          </div>
+          <div class="workflow">
+            <div class="step"><span class="step-icon" aria-hidden="true">?</span><div><strong>Understand the problem</strong><small>Define the business objective and validate the data.</small></div></div>
+            <div class="step"><span class="step-icon" aria-hidden="true">≋</span><div><strong>Analyze &amp; predict</strong><small>Identify patterns, risks and future requirements.</small></div></div>
+            <div class="step final"><span class="step-icon" aria-hidden="true">↗</span><div><strong>Recommend &amp; act</strong><small>Translate findings into practical business decisions.</small></div></div>
+          </div>
+        </article>
+        <article class="card mini"><b>1.5+ years</b><p>Professional experience</p></article>
+        <article class="card mini"><b>AI + human</b><p>Faster workflows, independently validated results</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="toolkit" id="toolkit" aria-labelledby="tools-title">
+    <div class="wrap toolkit-inner">
+      <div class="tools-heading"><h2 id="tools-title">My analytical toolkit</h2><span>Portfolio focus areas</span></div>
+      <div class="tool"><span class="tool-symbol excel" aria-hidden="true">X</span><div><strong>Microsoft Excel</strong><small>Models &amp; analysis</small></div></div>
+      <div class="tool"><span class="tool-symbol sheets" aria-hidden="true">▦</span><div><strong>Google Sheets</strong><small>Cloud automation</small></div></div>
+      <div class="tool"><span class="tool-symbol powerbi" aria-hidden="true">▥</span><div><strong>Power BI</strong><small>Business intelligence</small></div></div>
+      <div class="tool"><span class="tool-symbol looker" aria-hidden="true">◎</span><div><strong>Looker Studio</strong><small>Connected reporting</small></div></div>
+    </div>
+  </section>
+  <!-- Future sections: value, impact, expertise, projects, AI, professional journey and contact. -->
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Mahesh Choudhary</span><a href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+<script>
+// Add these real assets/URLs when ready. Empty values keep unfinished features hidden.
+const portfolio = {
+  photo: "", // Example: assets/images/profile.jpg
+  resume: "", // Example: assets/resume/Mahesh-Choudhary-Resume.pdf
+  contact: "" // Example: your verified LinkedIn profile URL or mailto link
+};
+const root = document.documentElement;
+const toggle = document.getElementById('theme-toggle');
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+function refreshTheme() {
+  const dark = root.dataset.theme === 'dark';
+  toggle.querySelector('.theme-symbol').textContent = dark ? '☀' : '☾';
+  toggle.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
+  toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  metaTheme.content = dark ? '#0b1019' : '#f5f8fc';
+}
+toggle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('mc-theme', root.dataset.theme); } catch (_) {}
+  refreshTheme();
+});
+refreshTheme();
+if (portfolio.photo) {
+  const img = new Image();
+  img.alt = 'Mahesh Choudhary';
+  img.onload = () => document.getElementById('portrait').replaceChildren(img);
+  img.src = portfolio.photo;
+}
+if (portfolio.resume) {
+  const link = document.getElementById('resume-link');
+  link.href = portfolio.resume; link.download = ''; link.hidden = false;
+}
+if (portfolio.contact) {
+  const link = document.getElementById('contact-link');
+  link.href = portfolio.contact; link.hidden = false;
+}
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
