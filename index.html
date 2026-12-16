@@ -137,6 +137,44 @@ footer { border-top:1px solid var(--border); }
  .tool-symbol { width:29px; height:29px; font-size:14px; }
 }
 @media(prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+
+/* Section 2 — value proposition */
+.value-section { padding: 66px 0 76px; border-top:1px solid var(--border); background:linear-gradient(180deg,var(--grid),transparent 65%); }
+.section-heading { display:flex; justify-content:space-between; align-items:end; gap:28px; margin-bottom:28px; }
+.section-heading h2 { font-size:clamp(32px,3.4vw,45px); line-height:1.15; letter-spacing:-.05em; margin:0; font-weight:730; }
+.section-heading p { font-size:15px; color:var(--body); max-width:410px; margin:0; line-height:1.7; }
+.value-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.value-card { padding:25px; display:flex; flex-direction:column; gap:11px; min-width:0; }
+.value-card h3 { font-size:20px; line-height:1.25; letter-spacing:-.034em; margin:0; }
+.value-card p { font-size:14px; color:var(--body); line-height:1.7; margin:0; }
+.value-card .value-icon { display:grid; place-items:center; color:var(--accent); width:38px; height:38px; border:1px solid var(--border); border-radius:9px; background:var(--panel2); font-size:21px; line-height:1; font-weight:650; }
+.value-feature { grid-column:span 2; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:24px; background:var(--panel); border-color:var(--accent); position:relative; }
+.value-feature h3 { font-size:clamp(23px,2.4vw,32px); line-height:1.15; margin:6px 0 10px; }
+.value-feature .feature-label { text-transform:uppercase; color:var(--accent); font-size:11px; font-weight:700; letter-spacing:.12em; margin:0; }
+.decision-example { align-self:stretch; padding:16px; border:1px solid var(--border); border-radius:12px; background:var(--panel2); display:flex; flex-direction:column; justify-content:center; min-width:0; }
+.decision-example .question { font-size:13px; font-weight:700; color:var(--text); margin:0 0 11px; line-height:1.4; }
+.input-list { list-style:none; display:grid; gap:6px; padding:0; margin:0; }
+.input-list li { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:7px; background:var(--panel); padding:6px 9px; color:var(--body); font-size:11px; line-height:1.4; }
+.input-list li::before { content:"+"; color:var(--accent); font-size:14px; font-weight:800; }
+.output-arrow { color:var(--accent); font-size:17px; text-align:center; line-height:1.35; }
+.decision-output { border:1px solid var(--accent); border-radius:7px; color:var(--accent); font-size:12px; font-weight:750; text-align:center; padding:7px 10px; line-height:1.4; }
+@media(max-width:960px) {
+ .value-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .value-card { padding:22px; }
+}
+@media(max-width:600px) {
+ .value-section { padding:42px 0 46px; }
+ .section-heading { display:block; margin-bottom:22px; }
+ .section-heading p { margin-top:10px; }
+ .value-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+ .value-feature { grid-column:1; grid-template-columns:minmax(0,1fr); gap:16px; }
+ .value-card { padding:20px; }
+}
+@media(max-width:350px) {
+ nav { gap:8px; }
+ .header-end { gap:8px; }
+ .header-inner { gap:7px; }
+}
 </style>
 </head>
 <body>
@@ -145,7 +183,7 @@ footer { border-top:1px solid var(--border); }
   <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="Mahesh Choudhary, home"><span class="brand-mark" aria-hidden="true">MC.</span><span class="brand-name">Mahesh Choudhary</span></a>
     <div class="header-end">
-      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a></nav>
+      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a></nav>
       <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to light theme"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
     </div>
   </div>
@@ -196,7 +234,54 @@ footer { border-top:1px solid var(--border); }
       <div class="tool"><span class="tool-symbol looker" aria-hidden="true">◎</span><div><strong>Looker Studio</strong><small>Connected reporting</small></div></div>
     </div>
   </section>
-  <!-- Future sections: value, impact, expertise, projects, AI, professional journey and contact. -->
+  <section class="value-section" id="value" aria-labelledby="value-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="value-title">The value I bring.</h2>
+        <p>I start with the decision a business needs to make, then design the analysis, tools and workflows that support it.</p>
+      </div>
+      <div class="value-grid">
+        <article class="card value-card value-feature">
+          <div>
+            <p class="feature-label">Decision support</p>
+            <h3>Move from reporting to recommending.</h3>
+            <p>I connect sales trends, available inventory, incoming supply and production lead times to recommend what to replenish, how much and when.</p>
+          </div>
+          <div class="decision-example" aria-label="Example of turning data into a production recommendation">
+            <p class="question">What should we manufacture next?</p>
+            <ul class="input-list">
+              <li>Historical sales &amp; recent demand</li>
+              <li>Stock &amp; incoming supply</li>
+              <li>Production lead times</li>
+            </ul>
+            <div class="output-arrow" aria-hidden="true">↓</div>
+            <div class="decision-output">Prioritized replenishment plan</div>
+          </div>
+        </article>
+        <article class="card value-card">
+          <span class="value-icon" aria-hidden="true">↗</span>
+          <h3>Predictive thinking</h3>
+          <p>Use rolling demand, trends and forecasting logic to anticipate shortages and future supply requirements before they become urgent.</p>
+        </article>
+        <article class="card value-card">
+          <span class="value-icon" aria-hidden="true">▥</span>
+          <h3>Business intelligence</h3>
+          <p>Connect sales, stock and operational data into clear KPIs and actionable insights, so teams can identify the drivers behind performance.</p>
+        </article>
+        <article class="card value-card">
+          <span class="value-icon" aria-hidden="true">↻</span>
+          <h3>Process automation</h3>
+          <p>Build repeatable reporting, exception alerts and data-processing workflows that reduce manual effort and support timely decisions.</p>
+        </article>
+        <article class="card value-card">
+          <span class="value-icon" aria-hidden="true">✦</span>
+          <h3>AI-enhanced execution</h3>
+          <p>Use AI to accelerate formulas, code, investigation and documentation while independently validating outputs and maintaining ownership of the results.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Future sections: impact, expertise, projects, AI, professional journey and contact. -->
 </main>
 <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Mahesh Choudhary</span><a href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
 <script>
