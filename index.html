@@ -232,6 +232,42 @@ footer { border-top:1px solid var(--border); }
 }
 @media(max-width:390px) { .contact-card { padding:16px; } .contact-resume { padding:18px; } .resume-info { gap:12px; } .contact-icon.document { width:48px; height:60px; } .resume-info h3 { font-size:20px; } }
 
+
+/* Technical expertise */
+.expertise-section { padding:60px 0 68px; border-top:1px solid var(--border); background:linear-gradient(180deg,var(--grid),transparent 75%); }
+.expertise-group-title { margin:24px 0 12px; color:var(--text); font-size:16px; font-weight:700; letter-spacing:-.02em; }
+.expertise-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.expertise-card { display:flex; flex-direction:column; gap:12px; padding:19px; transition:border-color .2s,transform .2s; }
+.expertise-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.expertise-card header { display:flex; align-items:center; gap:11px; position:static; background:transparent; border:0; backdrop-filter:none; }
+.expertise-card h3 { margin:0; font-size:17px; line-height:1.25; letter-spacing:-.025em; }
+.expertise-card .tool-symbol { width:39px; height:39px; font-size:16px; }
+.expertise-card .sql-mark { background:#164472; color:#e4f0ff; font-size:12px; }
+.expertise-card .python-mark { background:#245078; color:#fff0ac; font-size:13px; }
+.expertise-card .script-mark { background:#246b50; color:#e0fcf0; font-size:15px; }
+.expertise-card .skill-list { list-style:none; padding:0; margin:0; display:grid; gap:6px; }
+.skill-list li { font-size:13px; line-height:1.45; color:var(--body); padding-left:13px; position:relative; overflow-wrap:anywhere; }
+.skill-list li::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); position:absolute; top:.58em; left:0; }
+.expertise-card.sql-card { grid-column:span 2; }
+.sql-card .skill-list { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:14px; }
+.business-skills { display:flex; flex-wrap:wrap; gap:8px; padding:18px; }
+.business-skills span { font-size:13px; padding:7px 11px; border:1px solid var(--border); border-radius:8px; background:var(--panel2); color:var(--body); line-height:1.4; }
+@media(max-width:1150px) { .header-end, nav { gap:14px; } }
+@media(max-width:900px) { .expertise-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px) {
+ .expertise-section {padding:42px 0 46px;}
+ .expertise-group-title {margin-top:22px;}
+ .header-end {gap:8px;min-width:0;}
+ header nav {gap:5px 9px;}
+}
+@media(max-width:480px) {
+ .expertise-grid { grid-template-columns:minmax(0,1fr); }
+ .expertise-card.sql-card { grid-column:1; }
+ .sql-card .skill-list {grid-template-columns:1fr;}
+ .expertise-card {padding:17px;}
+ .business-skills {padding:14px;}
+}
+
 </style>
 </head>
 <body>
@@ -240,7 +276,7 @@ footer { border-top:1px solid var(--border); }
   <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="Mahesh Choudhary, home"><span class="brand-mark" aria-hidden="true">MC.</span><span class="brand-name">Mahesh Choudhary</span></a>
     <div class="header-end">
-      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a><a href="#expertise">Skills</a><a href="#contact">Contact</a></nav>
       <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to light theme"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
     </div>
   </div>
@@ -362,7 +398,39 @@ footer { border-top:1px solid var(--border); }
       <p class="impact-note">These solutions were developed during employment. To respect organizational confidentiality, proprietary code, internal data and live systems are not publicly shared. The figures reflect reported business outcomes.</p>
     </div>
   </section>
-  <!-- Future sections: expertise, projects, AI and professional journey (insert above contact). -->
+  <section class="expertise-section" id="expertise" aria-labelledby="expertise-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="expertise-title">Technical expertise.</h2>
+        <p>Practical tools and analytical methods for solving business problems, developing automation and supporting decisions.</p>
+      </div>
+      <h3 class="expertise-group-title">Spreadsheet analytics &amp; business intelligence</h3>
+      <div class="expertise-grid">
+        <article class="card expertise-card "><header><span class="tool-symbol excel" aria-hidden="true">X</span><h3>Microsoft Excel</h3></header><ul class="skill-list"><li>Advanced formulas &amp; dynamic arrays</li><li>Pivot tables &amp; data transformation</li><li>Forecasting &amp; planning models</li><li>Dashboards &amp; business reporting</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol sheets" aria-hidden="true">▦</span><h3>Google Sheets</h3></header><ul class="skill-list"><li>Advanced formulas, QUERY &amp; arrays</li><li>Data validation &amp; dynamic reports</li><li>Collaborative analytical models</li><li>Automated reporting workflows</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol powerbi" aria-hidden="true">▥</span><h3>Power BI</h3></header><ul class="skill-list"><li>DAX &amp; Power Query</li><li>Data modelling &amp; KPI reporting</li><li>Interactive dashboards</li><li>Time intelligence</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol looker" aria-hidden="true">◎</span><h3>Looker Studio</h3></header><ul class="skill-list"><li>Connected data sources</li><li>Calculated fields</li><li>Interactive visualizations</li><li>Performance dashboards</li></ul></article>
+      </div>
+      <h3 class="expertise-group-title">Database, programming &amp; automation</h3>
+      <div class="expertise-grid">
+        <article class="card expertise-card sql-card"><header><span class="tool-symbol sql-mark" aria-hidden="true">SQL</span><h3>SQL</h3></header><ul class="skill-list"><li>SELECT, DISTINCT, WHERE &amp; ORDER BY</li><li>AND, OR, IN, BETWEEN &amp; LIKE</li><li>COUNT, SUM, AVG, MIN &amp; MAX</li><li>GROUP BY &amp; HAVING</li><li>NULL handling</li><li>INNER, LEFT, RIGHT &amp; FULL JOIN</li><li>Subqueries</li><li>INSERT, UPDATE &amp; DELETE</li><li>Primary &amp; foreign keys, constraints</li><li>Relational database design &amp; normalization</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol python-mark" aria-hidden="true">Py</span><h3>Python</h3></header><ul class="skill-list"><li>Data processing with pandas</li><li>File management &amp; search utilities</li><li>Automation scripts</li><li>AI-assisted solution development</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol script-mark" aria-hidden="true">&lt;/&gt;</span><h3>Google Apps Script</h3></header><ul class="skill-list"><li>Spreadsheet automation</li><li>Scheduled triggers</li><li>Automated email alerts</li><li>Report generation</li></ul></article>
+      </div>
+      <h3 class="expertise-group-title">Analytical &amp; business expertise</h3>
+      <div class="card business-skills">
+        <span>Demand forecasting</span>
+        <span>Inventory optimization</span>
+        <span>Production planning</span>
+        <span>Sales analytics</span>
+        <span>Customer analytics</span>
+        <span>Data validation</span>
+        <span>Decision support</span>
+        <span>Process optimization</span>
+      </div>
+    </div>
+  </section>
+  <!-- Future sections: projects, AI and professional journey (insert above contact). -->
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="section-heading">
