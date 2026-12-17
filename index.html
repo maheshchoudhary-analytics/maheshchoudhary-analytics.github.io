@@ -200,6 +200,38 @@ footer { border-top:1px solid var(--border); }
 @media(max-width:760px){.impact-section{padding:42px 0 46px}.impact-metrics,.impact-scale{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-grid{grid-template-columns:1fr}.impact-card,.impact-card.featured{grid-column:1/-1}header nav{flex-wrap:wrap;justify-content:center;gap:5px 12px;}}
 
 @media(max-width:400px){.impact-metric {padding:14px;}.impact-metric p {font-size:12px;}.impact-card {padding:16px;}.impact-scale .card {padding:12px;}}
+
+/* Contact & resume */
+.contact-section { padding:62px 0 70px; border-top:1px solid var(--border); background:linear-gradient(180deg,var(--grid),transparent 80%); }
+.contact-section .section-heading { align-items:center; }
+.contact-section .section-heading h2 { font-size:clamp(34px,4vw,53px); }
+.contact-resume { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:27px 30px; margin-bottom:14px; border-color:var(--accent); background:linear-gradient(120deg,var(--panel),var(--panel2)); }
+.resume-info { display:flex; align-items:center; gap:18px; min-width:0; }
+.contact-icon { display:grid; place-items:center; flex:0 0 auto; width:48px; height:48px; border:1px solid var(--border); border-radius:12px; color:var(--accent); background:var(--panel2); font-weight:750; font-size:20px; line-height:1; letter-spacing:-.04em; }
+.contact-icon.document { width:62px; height:72px; font-size:15px; border-color:var(--accent); }
+.resume-info h3 { font-size:22px; line-height:1.2; letter-spacing:-.035em; margin:0 0 5px; }
+.resume-info p { font-size:13px; color:var(--body); margin:0; }
+.resume-actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px; flex-shrink:0; }
+.contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:14px; }
+.contact-card { display:flex; align-items:center; gap:14px; padding:20px; min-width:0; transition:border-color .2s,transform .2s; }
+.contact-card[href]:hover { transform:translateY(-2px); border-color:var(--accent); }
+.contact-card .channel-text { display:flex; flex-direction:column; min-width:0; flex:1; gap:3px; }
+.contact-card strong { font-size:15px; line-height:1.3; }
+.contact-card small { font-size:12px; color:var(--muted); line-height:1.45; overflow-wrap:anywhere; }
+.contact-card .contact-arrow { font-size:19px; color:var(--accent); flex:0 0 auto; }
+@media(max-width:1050px) { .header-end, nav { gap:18px; } }
+@media(max-width:900px) { .brand-name { display:none; } }
+@media(max-width:760px) {
+ .contact-section { padding:42px 0 46px; }
+ .contact-resume { align-items:flex-start; flex-direction:column; gap:20px; padding:22px; }
+ .resume-actions { flex-shrink:1; width:100%; }
+ .resume-actions .btn { flex:1 1 auto; }
+ .header-end { gap:10px; min-width:0; }
+ header nav { gap:5px 10px; }
+ .header-inner { gap:8px; }
+}
+@media(max-width:390px) { .contact-card { padding:16px; } .contact-resume { padding:18px; } .resume-info { gap:12px; } .contact-icon.document { width:48px; height:60px; } .resume-info h3 { font-size:20px; } }
+
 </style>
 </head>
 <body>
@@ -208,7 +240,7 @@ footer { border-top:1px solid var(--border); }
   <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="Mahesh Choudhary, home"><span class="brand-mark" aria-hidden="true">MC.</span><span class="brand-name">Mahesh Choudhary</span></a>
     <div class="header-end">
-      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a></nav>
+      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a><a href="#contact">Contact</a></nav>
       <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to light theme"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
     </div>
   </div>
@@ -225,8 +257,8 @@ footer { border-top:1px solid var(--border); }
         <div class="actions">
           <a class="btn primary" href="#approach" id="work-link">Explore my approach <span aria-hidden="true">↘</span></a>
           <a class="btn secondary" href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
-          <a class="btn secondary" id="resume-link" hidden>Download resume <span aria-hidden="true">↓</span></a>
-          <a class="btn secondary" id="contact-link" hidden>Let's connect <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" id="resume-link" href="resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
+          <a class="btn secondary" id="contact-link" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
         </div>
         <p class="small-note"><span aria-hidden="true"></span> Experience in sales, inventory and operational planning</p>
       </div>
@@ -330,16 +362,42 @@ footer { border-top:1px solid var(--border); }
       <p class="impact-note">These solutions were developed during employment. To respect organizational confidentiality, proprietary code, internal data and live systems are not publicly shared. The figures reflect reported business outcomes.</p>
     </div>
   </section>
-  <!-- Future sections: expertise, projects, AI, professional journey and contact. -->
+  <!-- Future sections: expertise, projects, AI and professional journey (insert above contact). -->
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="contact-title">Let's connect.</h2>
+        <p>Interested in discussing opportunities in Data Analytics, Business Intelligence or Decision Support? I'd be happy to connect.</p>
+      </div>
+      <div class="card contact-resume">
+        <div class="resume-info">
+          <span class="contact-icon document" aria-hidden="true">PDF</span>
+          <div><h3>Professional resume</h3><p>Experience, technical expertise and professional achievements.</p></div>
+        </div>
+        <div class="resume-actions">
+          <a class="btn secondary" id="resume-view" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
+          <a class="btn primary" id="resume-download" href="resume.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <a class="card contact-card" id="email-card" hidden><span class="contact-icon" aria-hidden="true">@</span><span class="channel-text"><strong>Email me</strong><small id="email-display">Send a message</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        <a class="card contact-card" id="linkedin-card" target="_blank" rel="noopener noreferrer" hidden><span class="contact-icon" aria-hidden="true">in</span><span class="channel-text"><strong>LinkedIn</strong><small>Connect professionally</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        <a class="card contact-card" href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">&lt;/&gt;</span><span class="channel-text"><strong>GitHub</strong><small>Explore my repositories</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Mahesh Choudhary</span><a href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
 <script>
-// Add these real assets/URLs when ready. Empty values keep unfinished features hidden.
+// ===== EDIT YOUR CONTACT DETAILS HERE =====
+// Enter actual values between the quotation marks. Blank email/LinkedIn cards stay hidden.
 const portfolio = {
   photo: "", // Example: assets/images/profile.jpg
-  resume: "", // Example: assets/resume/Mahesh-Choudhary-Resume.pdf
-  contact: "" // Example: your verified LinkedIn profile URL or mailto link
+  resume: "resume.pdf", // PDF uploaded in the repository root
+  email: "maheshbchoudhary59@gmail.com", // Your professional email address, without mailto:
+  linkedin: "https://www.linkedin.com/in/mahesh-choudhary-data-analyst-unlocking-insights/" // Your complete LinkedIn profile URL, starting with https://
 };
+// ===== END CONTACT DETAILS =====
 const root = document.documentElement;
 const toggle = document.getElementById('theme-toggle');
 const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -363,13 +421,25 @@ if (portfolio.photo) {
   img.src = portfolio.photo;
 }
 if (portfolio.resume) {
-  const link = document.getElementById('resume-link');
-  link.href = portfolio.resume; link.download = ''; link.hidden = false;
+  ['resume-link', 'resume-view', 'resume-download'].forEach(id => {
+    document.getElementById(id).href = portfolio.resume;
+  });
 }
-if (portfolio.contact) {
-  const link = document.getElementById('contact-link');
-  link.href = portfolio.contact; link.hidden = false;
+const email = portfolio.email.trim();
+if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const card = document.getElementById('email-card');
+  card.href = 'mailto:' + email;
+  document.getElementById('email-display').textContent = email;
+  card.hidden = false;
 }
+try {
+  const linkedin = new URL(portfolio.linkedin.trim());
+  if (linkedin.protocol === 'https:' && (linkedin.hostname === 'linkedin.com' || linkedin.hostname.endsWith('.linkedin.com'))) {
+    const card = document.getElementById('linkedin-card');
+    card.href = linkedin.href;
+    card.hidden = false;
+  }
+} catch (_) { /* Leave the card hidden until a valid profile URL is entered. */ }
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
