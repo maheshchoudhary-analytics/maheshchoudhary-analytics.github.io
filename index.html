@@ -389,6 +389,52 @@ h1 .surname { display:block; }
 @media(max-width:360px) {.hero-scale .scale-icon {display:none;} .command-button {padding:7px;} }
 @media(prefers-reduced-motion:reduce) {.impact-card,.card {transition:none!important;} }
 
+
+/* Professional journey */
+.journey-section {padding:62px 0 70px;border-top:1px solid var(--border);background:radial-gradient(ellipse at 8% 24%,var(--glow),transparent 55%),var(--bg);}
+.journey-timeline {position:relative;display:grid;gap:14px;padding-left:28px;margin:0;list-style:none;}
+.journey-timeline::before {content:"";position:absolute;left:7px;top:22px;bottom:24px;width:1px;background:linear-gradient(180deg,var(--accent),var(--border) 65%);}
+.journey-entry {position:relative;display:grid;grid-template-columns:minmax(155px,.75fr) minmax(0,3.25fr);align-items:start;gap:22px;}
+.journey-entry::before {content:"";width:12px;height:12px;position:absolute;left:-27px;top:26px;border:2px solid var(--accent);border-radius:50%;background:var(--bg);}
+.journey-entry.current::before {background:var(--accent);box-shadow:0 0 0 5px var(--glow),0 0 18px var(--accent);}
+.journey-period {padding:19px 0 0;display:flex;flex-direction:column;gap:5px;}
+.journey-period strong {color:var(--text);font-size:14px;line-height:1.45;}
+.journey-period small {color:var(--muted);font-size:12px;}
+.journey-card {position:relative;padding:23px 25px;transition:border-color .2s,transform .2s;}
+.journey-card:hover {transform:translateY(-2px);border-color:var(--accent);}
+.journey-entry.current .journey-card {border-color:color-mix(in srgb,var(--accent) 55%,var(--border));box-shadow:0 0 25px var(--glow);}
+.journey-card-top {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.journey-company {margin:0;color:var(--text);font-size:clamp(19px,2vw,27px);line-height:1.2;letter-spacing:-.03em;}
+.journey-role {font-size:14px;font-weight:700;color:var(--accent);margin:7px 0 0;}
+.journey-summary {color:var(--body);font-size:14px;line-height:1.65;margin:14px 0 0;}
+.journey-card details {border-top:1px solid var(--border);margin-top:15px;padding-top:12px;}
+.journey-card summary {list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--accent);font-size:13px;font-weight:700;}
+.journey-card summary::-webkit-details-marker {display:none;}
+.journey-card summary::after {content:"+";font-size:20px;line-height:1;}
+.journey-card details[open] summary::after {content:"−";}
+.journey-card .skill-list {padding:0;margin:12px 0 0;list-style:none;display:grid;gap:8px;}
+.journey-current {font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--border);border-radius:6px;padding:4px 9px;background:var(--panel2);}
+@media(min-width:761px) and (max-width:1000px){
+ body>header .header-inner{display:flex;flex-wrap:wrap;gap:0;min-height:0;padding-top:8px;}
+ body>header .header-end{display:contents;}
+ body>header nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:18px;scrollbar-width:none;}
+ body>header nav a{padding:10px 0 13px;}
+ body>header .brand{margin-right:auto;}
+ body>header .theme-button{margin-left:8px;}
+ html{scroll-padding-top:115px;}
+}
+@media(max-width:760px) {
+ .journey-section{padding:42px 0 48px;}
+ .journey-timeline{padding-left:24px;gap:20px;}
+ .journey-timeline::before{left:6px;top:12px;bottom:20px;}
+ .journey-entry{grid-template-columns:minmax(0,1fr);gap:10px;}
+ .journey-entry::before{left:-23px;top:5px;}
+ .journey-period{padding:0;gap:3px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+ .journey-period strong{font-size:13px;}
+ .journey-card{padding:18px;}
+ .journey-card .journey-company{font-size:20px;}
+}
+
 </style>
 </head>
 <body>
@@ -397,7 +443,7 @@ h1 .surname { display:block; }
   <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="Mahesh Choudhary, home"><span class="brand-mark" aria-hidden="true">MC.</span><span class="brand-name">Mahesh Choudhary</span></a>
     <div class="header-end">
-      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a><a href="#expertise">Skills</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a><a href="#expertise">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
       <button class="command-button" id="command-open" type="button" aria-label="Open quick navigation">⌕ &nbsp; Ctrl K</button><button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to light theme"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -559,7 +605,59 @@ h1 .surname { display:block; }
       </div>
     </div>
   </section>
-  <!-- Future sections: projects, AI and professional journey (insert above contact). -->
+  <section class="journey-section" id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="journey-title">My professional <span class="accent">journey.</span></h2>
+        <p>From customer understanding to data-driven business decisions.</p>
+      </div>
+      <ol class="journey-timeline">
+        <li class="journey-entry current">
+          <div class="journey-period"><strong><time datetime="2026-03">Mar 2026</time> – Present</strong><small>Surat, Gujarat</small></div>
+          <article class="card journey-card">
+            <div class="journey-card-top"><h3 class="journey-company">Nidhi Impex</h3><span class="journey-current">Current role</span></div>
+            <p class="journey-role">Data Analyst</p>
+            <p class="journey-summary">Developing analytical systems and automated workflows that support inventory visibility, operational planning and business decision-making.</p>
+            <details><summary>Key responsibilities</summary><ul class="skill-list">
+              <li>Analyze inventory data to support stock monitoring, replenishment planning and allocation.</li>
+              <li>Build internal analytical utilities and reporting tools to streamline recurring processes.</li>
+              <li>Manage structured product certification records with a focus on data accuracy and consistency.</li>
+              <li>Develop searchable technical design asset systems to improve accessibility.</li>
+            </ul></details>
+          </article>
+        </li>
+        <li class="journey-entry">
+          <div class="journey-period"><strong><time datetime="2025-02">Feb 2025</time> – <time datetime="2026-02">Feb 2026</time></strong><small>Surat, Gujarat</small></div>
+          <article class="card journey-card">
+            <div class="journey-card-top"><h3 class="journey-company">Shashvat Jewels Pvt. Ltd.</h3></div>
+            <p class="journey-role">Data Analyst</p>
+            <p class="journey-summary">Applied forecasting, business intelligence and market analysis to support demand-driven inventory planning and strategic decisions.</p>
+            <details><summary>Key responsibilities</summary><ul class="skill-list">
+              <li>Conducted market research and competitive analysis against global benchmarks.</li>
+              <li>Built forecasting models to anticipate demand and optimize stock distribution.</li>
+              <li>Designed Power BI dashboards and SQL-based reports covering sales trends, competitor insights and inventory planning.</li>
+              <li>Provided actionable insights to directors to support decisions across multiple branches.</li>
+            </ul></details>
+          </article>
+        </li>
+        <li class="journey-entry">
+          <div class="journey-period"><strong><time datetime="2024-03">Mar 2024</time> – <time datetime="2024-12">Dec 2024</time></strong><small>Surat, Gujarat</small></div>
+          <article class="card journey-card">
+            <div class="journey-card-top"><h3 class="journey-company">Jaguar Land Rover</h3></div>
+            <p class="journey-role">Product Specialist · Navjivan Luxury Cars</p>
+            <p class="journey-summary">Developed a customer-first commercial perspective through premium product consultation, market research and sales collaboration.</p>
+            <details><summary>Key responsibilities</summary><ul class="skill-list">
+              <li>Supported premium vehicle sales through product demonstrations, customer engagement and lead generation.</li>
+              <li>Conducted market research and competitor benchmarking for luxury product positioning.</li>
+              <li>Collaborated with sales teams to align customer preferences with product features.</li>
+              <li>Delivered personalized experiences for high-value clients to support customer retention.</li>
+            </ul></details>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <!-- Future sections: projects and AI (insert above contact). -->
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="section-heading">
@@ -587,7 +685,7 @@ h1 .surname { display:block; }
 <dialog class="command-dialog" id="command-dialog" aria-label="Quick navigation">
   <div class="command-head"><input id="command-search" type="search" placeholder="Jump to a section…" aria-label="Search navigation"><button class="command-close" id="command-close" type="button" aria-label="Close quick navigation">Esc</button></div>
   <div class="command-list" id="command-list">
-    <a href="#home">Home <small>↵</small></a><a href="#approach">Analytical approach <small>↵</small></a><a href="#value">The value I bring <small>↵</small></a><a href="#impact">Business impact <small>↵</small></a><a href="#expertise">Technical expertise <small>↵</small></a><a href="#contact">Contact &amp; resume <small>↵</small></a><button type="button" id="command-theme">Switch theme <small>☀ / ☾</small></button>
+    <a href="#home">Home <small>↵</small></a><a href="#approach">Analytical approach <small>↵</small></a><a href="#value">The value I bring <small>↵</small></a><a href="#impact">Business impact <small>↵</small></a><a href="#expertise">Technical expertise <small>↵</small></a><a href="#journey">Professional journey <small>↵</small></a><a href="#contact">Contact &amp; resume <small>↵</small></a><button type="button" id="command-theme">Switch theme <small>☀ / ☾</small></button>
   </div>
 </dialog>
 <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Mahesh Choudhary</span><a href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
