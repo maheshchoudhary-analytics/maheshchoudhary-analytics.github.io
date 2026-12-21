@@ -435,9 +435,120 @@ h1 .surname { display:block; }
  .journey-card .journey-company{font-size:20px;}
 }
 
+/* V3 — interactive motion system. Decorative effects never capture focus or pointer input. */
+#main {position:relative;z-index:1;}
+#v3-network {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.58;}
+#v3-spotlight {position:fixed;left:0;top:0;width:440px;height:440px;pointer-events:none;z-index:0;opacity:0;will-change:transform;transform:translate3d(-600px,-600px,0);background:radial-gradient(circle,var(--glow),transparent 68%);transition:opacity .25s ease;}
+#v3-spotlight.v3-visible {opacity:1;}
+/* Separate the scroll movement from hover/tilt transforms so the two can coexist. */
+.v3-await {opacity:0;translate:0 15px;}
+.v3-enter {animation:v3-rise .57s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--v3-delay,0ms);}
+@keyframes v3-rise {from{opacity:0;translate:0 15px;}to{opacity:1;translate:0 0;}}
+.v3-await:focus-within {opacity:1;translate:0 0;}
+.v3-interactive-card {position:relative;isolation:isolate;--v3-mx:50%;--v3-my:50%;--v3-rx:0deg;--v3-ry:0deg;transition:transform .18s ease,border-color .25s ease,box-shadow .25s ease;}
+.v3-interactive-card::after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(210px circle at var(--v3-mx) var(--v3-my),var(--glow),transparent 78%);transition:opacity .25s ease;}
+.v3-interactive-card.v3-hover {transform:perspective(900px) rotateX(var(--v3-rx)) rotateY(var(--v3-ry)) translateY(-2px);box-shadow:0 8px 34px var(--glow);}
+.v3-interactive-card.v3-hover::after {opacity:1;}
+@property --v3-angle {syntax:"<angle>";initial-value:0deg;inherits:false;}
+.v3-neon {border-color:transparent!important;background:linear-gradient(140deg,var(--panel),var(--panel2)) padding-box,conic-gradient(from var(--v3-angle,0deg),var(--border) 0%,var(--accent) 20%,var(--border) 38%,var(--border) 65%,var(--accent2) 82%,var(--border) 100%) border-box;}
+.v3-neon.v3-in-view {animation:v3-border 12s linear infinite;}
+.v3-neon.v3-in-view.v3-enter {animation:v3-rise .57s cubic-bezier(.2,.7,.2,1) var(--v3-delay,0ms) both,v3-border 12s linear infinite;}
+@keyframes v3-border {to{--v3-angle:360deg;}}
+.journey-timeline.v3-progressive {--v3-line-progress:0;}
+.journey-timeline.v3-progressive::after {content:"";position:absolute;left:7px;top:22px;bottom:24px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2));transform:scaleY(var(--v3-line-progress));transform-origin:top;box-shadow:0 0 12px var(--glow);pointer-events:none;z-index:0;}
+.journey-timeline.v3-progressive .journey-entry {z-index:1;}
+.journey-timeline.v3-progressive .journey-entry.v3-passed::before {background:var(--accent);box-shadow:0 0 0 4px var(--glow),0 0 12px var(--accent);}
+@media(max-width:760px) {
+ #v3-network {opacity:.28;}
+ #v3-spotlight {display:none;}
+ .journey-timeline.v3-progressive::after{left:6px;top:12px;bottom:20px;}
+ .v3-await {translate:0 8px;}
+}
+@media(pointer:coarse) {
+ #v3-spotlight{display:none;}
+ .v3-interactive-card.v3-hover{transform:none;}
+ .v3-neon.v3-in-view{animation:none;}
+ .v3-neon.v3-in-view.v3-enter{animation:v3-rise .57s cubic-bezier(.2,.7,.2,1) var(--v3-delay,0ms) both;}
+}
+@media(prefers-reduced-motion:reduce) {
+ #v3-network,#v3-spotlight {display:none;}
+ .v3-await,.v3-enter{opacity:1;translate:none;animation:none!important;}
+ .v3-neon.v3-in-view {animation:none!important;}
+ .v3-interactive-card,.v3-interactive-card.v3-hover {transform:none!important;transition:none!important;}
+ .journey-timeline.v3-progressive::after {transform:scaleY(1);}
+}
+
+
+/* V3.1 — visible live data motion, with an explicit pause control. */
+.hero {overflow:hidden;}
+.hero::after {content:"";position:absolute;inset:-15%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 68% 44%,var(--glow),transparent 42%),radial-gradient(ellipse at 96% 63%,var(--violet-glow),transparent 38%);animation:ambient-drift 7s ease-in-out infinite alternate;}
+@keyframes ambient-drift{0%{transform:translate(-3%,-2%) scale(.95);opacity:.65;}100%{transform:translate(4%,3%) scale(1.13);opacity:1;}}
+.hero-copy>* {animation:hero-arrive .72s cubic-bezier(.2,.75,.2,1) both;}
+.hero-copy>*:nth-child(2){animation-delay:100ms}.hero-copy>*:nth-child(3){animation-delay:210ms}.hero-copy>*:nth-child(4){animation-delay:290ms}.hero-copy>*:nth-child(5){animation-delay:360ms}.hero-copy>*:nth-child(6){animation-delay:430ms}.hero-copy>*:nth-child(7){animation-delay:480ms}.hero-copy>*:nth-child(8){animation-delay:520ms}
+@keyframes hero-arrive{from{opacity:0;translate:-18px 8px;filter:blur(3px);}to{opacity:1;translate:0 0;filter:none;}}
+.visual-shell{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;animation:visual-arrive .9s .12s cubic-bezier(.2,.75,.2,1) both;}
+@keyframes visual-arrive{from{opacity:0;scale:.93;}to{opacity:1;scale:1;}}
+.data-visual{width:100%;background:radial-gradient(ellipse at 45% 45%,var(--glow),transparent 66%);}
+.visual-label{animation:label-signal 5.4s ease-in-out infinite;box-shadow:0 0 15px var(--glow);}
+.visual-label.l2{animation-delay:1.8s}.visual-label.l3{animation-delay:3.6s}
+@keyframes label-signal{0%,100%{border-color:var(--border);transform:translateX(0);}14%,32%{border-color:var(--accent);box-shadow:0 0 20px var(--glow);transform:translateX(-3px);}45%{border-color:var(--border);transform:translateX(0);}}
+.motion-row {display:flex;justify-content:flex-end;position:relative;margin-top:-3px;padding-right:3%;}
+.motion-control{cursor:pointer;border:1px solid var(--border);border-radius:9px;background:var(--header);color:var(--body);font:inherit;font-size:12px;padding:7px 10px;display:flex;align-items:center;gap:7px;}
+.motion-control:hover,.motion-control:focus-visible{border-color:var(--accent);color:var(--accent);}
+.motion-control:disabled{cursor:default;opacity:.8;}
+.motion-control .motion-indicator{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px var(--accent);animation:status-pulse 2s ease-in-out infinite;}
+@keyframes status-pulse{0%,100%{opacity:.6;box-shadow:0 0 4px var(--accent);}50%{opacity:1;box-shadow:0 0 13px var(--accent);}}
+.hero .primary{animation:cta-energy 3.6s ease-in-out infinite;}
+@keyframes cta-energy{0%,100%{box-shadow:0 0 13px var(--glow);}50%{box-shadow:0 0 35px var(--glow),0 0 12px var(--accent);}}
+.v3-enter {animation-duration:.75s;}
+@keyframes v3-rise{from{opacity:0;translate:0 26px;scale:.985;filter:blur(2px);}to{opacity:1;translate:0 0;scale:1;filter:none;}}
+.v3-neon.v3-in-view{animation-duration:7s;}
+.v3-interactive-card.v3-hover{box-shadow:0 10px 38px var(--glow),inset 0 0 26px var(--glow);}
+.v3-interactive-card::after{background:radial-gradient(260px circle at var(--v3-mx) var(--v3-my),var(--glow),transparent 76%);}
+#v3-network{opacity:.83;}
+.journey-timeline.v3-progressive::after{width:3px;box-shadow:0 0 13px var(--accent);}
+html[data-motion="paused"] *,html[data-motion="paused"] *::before,html[data-motion="paused"] *::after{animation:none!important;scroll-behavior:auto!important;transition:none!important;}
+html[data-motion="paused"] .v3-await,html[data-motion="paused"] .v3-enter{opacity:1;translate:none;scale:1;filter:none;}
+html[data-motion="paused"] .v3-interactive-card.v3-hover{transform:none;}
+html[data-motion="paused"] #v3-spotlight{display:none;}
+@media(max-width:760px){.visual-shell{width:100%;max-width:610px;justify-self:center;}.visual-shell .data-visual{max-width:none;}.motion-row{margin-top:0;}.hero-copy>*{animation-duration:.4s;}#v3-network{opacity:.35;}}
+@media(prefers-reduced-motion:reduce){.hero::after,.hero-copy>*,.visual-shell,.visual-label,.hero .primary,.motion-control .motion-indicator{animation:none!important;opacity:1;translate:none;scale:1;filter:none;}}
+
+
+/* Original brand artwork embedded locally, no network requests needed.
+   Artwork sources: Wikimedia Commons product icons (Excel 2025, Google Sheets,
+   Power BI, Python, Google Apps Script, LinkedIn, GitHub); Google gstatic Data Studio icon.
+   Logos remain the property of their respective owners. SQL is a language, not a vendor brand. */
+.tool-symbol.branded-symbol,.expertise-card .tool-symbol.branded-symbol,.contact-icon.branded-symbol{
+  background:#f8fafc; border:1px solid rgba(148,163,184,.28); padding:4px;
+  box-sizing:border-box; overflow:hidden;
+}
+.branded-symbol .brand-logo{
+  display:block; width:100%; height:100%; object-fit:contain; max-width:100%; max-height:100%;
+}
+.expertise-card .tool-symbol.branded-symbol{padding:5px}
+.contact-icon.branded-symbol{padding:9px}
+.db-symbol{
+  width:18px;height:20px;display:block;position:relative;
+  border:1.8px solid currentColor;border-radius:50% / 24%;box-sizing:border-box;
+}
+.db-symbol::before,.db-symbol::after{
+  content:"";position:absolute;left:-1.8px;right:-1.8px;height:8px;
+  border:1.8px solid currentColor;border-radius:50%;
+}
+.db-symbol::before{top:-1.8px}
+.db-symbol::after{top:5px;border-top:0;border-left:0;border-right:0;border-radius:0 0 50% 50%}
+@media(prefers-reduced-motion:no-preference){
+  .tool-symbol.branded-symbol,.contact-icon.branded-symbol{transition:box-shadow .25s ease}
+  .tool:hover .branded-symbol,.expertise-card:hover .branded-symbol,.contact-card:hover .branded-symbol{
+    box-shadow:0 0 14px var(--accent-soft,rgba(90,190,210,.2));
+  }
+}
+
 </style>
 </head>
 <body>
+<canvas id="v3-network" aria-hidden="true"></canvas><div id="v3-spotlight" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap header-inner">
@@ -465,11 +576,13 @@ h1 .surname { display:block; }
         <div class="hero-secondary"><a href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a><a id="contact-link" href="#contact">Let's connect ↗</a></div>
         <p class="small-note"><span aria-hidden="true"></span> Experience in sales, inventory and operational planning</p>
       </div>
-      <div class="data-visual" role="img" aria-label="Conceptual data layers: analyze, predict and decide">
+      <div class="visual-shell"><div class="data-visual" role="img" aria-label="Conceptual data layers: analyze, predict and decide">
         <canvas id="data-canvas" aria-hidden="true"></canvas>
         <div class="visual-label l1"><b aria-hidden="true">▥</b> Analyze</div>
         <div class="visual-label l2"><b aria-hidden="true">◈</b> Predict</div>
         <div class="visual-label l3"><b aria-hidden="true">◎</b> Decide</div>
+      </div>
+      <div class="motion-row"><button class="motion-control" id="motion-toggle" type="button" aria-pressed="false"><span class="motion-indicator" aria-hidden="true"></span><span id="motion-label">Pause motion</span></button></div>
       </div>
     </div>
     <div class="wrap hero-scale" aria-label="Professional experience in numbers">
@@ -504,10 +617,10 @@ h1 .surname { display:block; }
   <section class="toolkit" id="toolkit" aria-labelledby="tools-title">
     <div class="wrap toolkit-inner">
       <div class="tools-heading"><h2 id="tools-title">My analytical toolkit</h2><span>Portfolio focus areas</span></div>
-      <div class="tool"><span class="tool-symbol excel" aria-hidden="true">X</span><div><strong>Microsoft Excel</strong><small>Models &amp; analysis</small></div></div>
-      <div class="tool"><span class="tool-symbol sheets" aria-hidden="true">▦</span><div><strong>Google Sheets</strong><small>Cloud automation</small></div></div>
-      <div class="tool"><span class="tool-symbol powerbi" aria-hidden="true">▥</span><div><strong>Power BI</strong><small>Business intelligence</small></div></div>
-      <div class="tool"><span class="tool-symbol looker" aria-hidden="true">◎</span><div><strong>Looker Studio</strong><small>Connected reporting</small></div></div>
+      <div class="tool"><span class="tool-symbol excel branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDg2cHgiIGhlaWdodD0iNTAwcHgiIHZpZXdCb3g9IjAgMCA0ODYgNTAwIiB2ZXJzaW9uPSIxLjEiPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9Ii03NDYuNjU5OTczIiBjeT0iNzgxLjQ0MDAwMiIgZng9Ii03NDYuNjU5OTczIiBmeT0iNzgxLjQ0MDAwMiIgcj0iMTMuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTI4LjMyNTk1MiwtMjkuODA3NjI5LC0yMy4xMTkxNjUsMjEuOTc5ODU5LC0yNTk2LjM4OTg5MywtMzg5MDAuMzA4NTk0KSI+CjxzdG9wIG9mZnNldD0iMC4wNiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDIxLjU2ODYyNyUsNTguNDMxMzczJSwyMi4zNTI5NDElKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjQyIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTYuMDc4NDMxJSw0OC42Mjc0NTElLDE3LjY0NzA1OSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuNyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDguMjM1Mjk0JSwzMy43MjU0OSUsMTAuOTgwMzkyJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSItNzczLjE5MDAwMiIgY3k9Ijc3MS4yNSIgZng9Ii03NzMuMTkwMDAyIiBmeT0iNzcxLjI1IiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMTEuOTc2MTIsLTExLjU4MTM3MSwtOC45NTg1MjYsOS4yNjgwNTksLTIxNTUuMTIwMTE3LC0xNTg1OC44Nzk4ODMpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMi43NDUwOTglLDIzLjEzNzI1NSUsNi4yNzQ1MSUpO3N0b3Atb3BhY2l0eTowLjY5ODAzOTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjk5IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMy4xMzcyNTUlLDI5LjAxOTYwOCUsNy40NTA5OCUpO3N0b3Atb3BhY2l0eTowOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNjkuNDMiIHkxPSIyMTAuMzMwMDAyIiB4Mj0iMjYwLjgzOTk5NiIgeTI9IjIxMC4zMzAwMDIiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMCw1MDIpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMzIuMTU2ODYzJSw4MS45NjA3ODQlLDQ4LjYyNzQ1MSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuMzMiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyOS4wMTk2MDglLDY1LjA5ODAzOSUsMjcuODQzMTM3JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxOTQuMzk5OTk0IiB5MT0iMzM1LjMyOTk4NyIgeDI9IjE5NC4zOTk5OTQiIHkyPSIxNjEuNjc5OTkzIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDAsNTAyKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDE2LjA3ODQzMSUsNTIuMTU2ODYzJSwxOC40MzEzNzMlKTtzdG9wLW9wYWNpdHk6MC4zMDE5NjE7Ii8+CjxzdG9wIG9mZnNldD0iMC41IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjkuMDE5NjA4JSw2NS4wOTgwMzklLDI3Ljg0MzEzNyUpO3N0b3Atb3BhY2l0eTowOyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iODAuNDg5OTk4IiB5MT0iMjk3LjIyMDAwMSIgeDI9IjMxMS40NTAwMTIiIHkyPSI0OTcuNTQwMDA5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDAsNTAyKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDQwJSw4MS41Njg2MjclLDMyLjE1Njg2MyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig1Mi4xNTY4NjMlLDkxLjM3MjU0OSUsNDQuNzA1ODgyJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSItODI0LjEwOTk4NSIgY3k9IjgxMC45ODk5OSIgZng9Ii04MjQuMTA5OTg1IiBmeT0iODEwLjk4OTk5IiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtOS4wMiwtMC4wMDAwMDAwMDAwMDAwMDExMDUsLTAuMDAwMDAwMDAwMDAwMDAyMzM4LDE5LjA5LC03MTIwLjM5OTkwMiwtMTUzNzguNjkwNDMpIj4KPHN0b3Agb2Zmc2V0PSIwLjI5IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMzAuNTg4MjM1JSw3MC41ODgyMzUlLDIzLjEzNzI1NSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig0NC43MDU4ODIlLDgwJSwzOC4wMzkyMTYlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjE4Mi4xMTAwMDEiIHkxPSIzNzciIHgyPSI2OS40MyIgeTI9IjM3NyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwwLDUwMikiPgo8c3RvcCBvZmZzZXQ9IjAuMTgiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig3NS4yOTQxMTglLDg3Ljg0MzEzNyUsNDUuODgyMzUzJSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDgxLjk2MDc4NCUsOTIuMTU2ODYzJSw1OC40MzEzNzMlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9Ii03NjkuMTQwMDE1IiBjeT0iODA4LjkwMDAyNCIgZng9Ii03NjkuMTQwMDE1IiBmeT0iODA4LjkwMDAyNCIgcj0iMTMuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTE2LjkwNzcwMywtMTMuNjgxODE2LDEzLjY0MTEyMywtMTYuODYzNDQ5LC0yMzUyMy4zNjkxNDEsMzMwOS43MDk5NjEpIj4KPHN0b3Agb2Zmc2V0PSIwLjQ0IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoNDcuNDUwOTglLDkxLjM3MjU0OSUsNDIuNzQ1MDk4JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDgxLjU2ODYyNyUsOTIuMTU2ODYzJSw0Ni4yNzQ1MSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InJhZGlhbDQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iLTY3NS42NDAwMTUiIGN5PSI3OTMuMjgwMDI5IiBmeD0iLTY3NS42NDAwMTUiIGZ5PSI3OTMuMjgwMDI5IiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxNS45OTE5NjUsMTUuOTk3NTQ3LDQ1LjU0MTUzMywtNDUuNTQ3OTcsLTI1MzE1Ljg0OTYwOSw0NzE3OC4xNzk2ODgpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTIuNTQ5MDIlLDY1Ljg4MjM1MyUsMzYuODYyNzQ1JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMC45NCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMuNTI5NDEyJSwyNi42NjY2NjclLDE2LjQ3MDU4OCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InJhZGlhbDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iLTY1Ny42MTk5OTUiIGN5PSI4NTMuOTg5OTkiIGZ4PSItNjU3LjYxOTk5NSIgZnk9Ijg1My45ODk5OSIgcj0iMTMuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMC4wMDAwMDAwMDAwMDAwMDA2ODYsMTEuMiwxMi45LC0wLjAwMDAwMDAwMDAwMDAwMDc5LC0xMDkwMi44NDk2MDksNzczNC43OTk4MDUpIj4KPHN0b3Agb2Zmc2V0PSIwLjU4IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjAlLDY1LjA5ODAzOSUsMzguNDMxMzczJSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMC45NyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDU5LjYwNzg0MyUsOTQuMTE3NjQ3JSw2OS4wMTk2MDglKTtzdG9wLW9wYWNpdHk6MC4zMDE5NjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPGcgaWQ9InN1cmZhY2UxIj4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMCk7IiBkPSJNIDY5LjQyOTY4OCAxNTkuNzE4NzUgQyA2OS40Mjk2ODggMTI1LjE5OTIxOSA5Ny40MTAxNTYgOTcuMjE4NzUgMTMxLjkyMTg3NSA5Ny4yMTg3NSBMIDQ4Ni4wMTE3MTkgOTcuMjE4NzUgTCA0ODYuMDExNzE5IDQ1OC4zMjgxMjUgQyA0ODYuMDExNzE5IDQ4MS4zMzk4NDQgNDY3LjM1OTM3NSA1MDAgNDQ0LjM1MTU2MiA1MDAgTCAxNTIuNzM4MjgxIDUwMCBDIDEwNi43MzA0NjkgNTAwIDY5LjQyOTY4OCA0NjIuNjkxNDA2IDY5LjQyOTY4OCA0MTYuNjcxODc1IFogTSA2OS40Mjk2ODggMTU5LjcxODc1ICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwxKTsiIGQ9Ik0gNjkuNDI5Njg4IDE1OS43MTg3NSBDIDY5LjQyOTY4OCAxMjUuMTk5MjE5IDk3LjQxMDE1NiA5Ny4yMTg3NSAxMzEuOTIxODc1IDk3LjIxODc1IEwgNDg2LjAxMTcxOSA5Ny4yMTg3NSBMIDQ4Ni4wMTE3MTkgNDU4LjMyODEyNSBDIDQ4Ni4wMTE3MTkgNDgxLjMzOTg0NCA0NjcuMzU5Mzc1IDUwMCA0NDQuMzUxNTYyIDUwMCBMIDE1Mi43MzgyODEgNTAwIEMgMTA2LjczMDQ2OSA1MDAgNjkuNDI5Njg4IDQ2Mi42OTE0MDYgNjkuNDI5Njg4IDQxNi42NzE4NzUgWiBNIDY5LjQyOTY4OCAxNTkuNzE4NzUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjApOyIgZD0iTSA2OS40Mjk2ODggMjI5LjE3MTg3NSBDIDY5LjQyOTY4OCAxOTQuNjQ4NDM4IDk3LjQxMDE1NiAxNjYuNjcxODc1IDEzMS45MjE4NzUgMTY2LjY3MTg3NSBMIDMxOS4zNzg5MDYgMTY2LjY3MTg3NSBDIDI5Ni4zNzEwOTQgMTY2LjY3MTg3NSAyNzcuNzE4NzUgMTg1LjMyODEyNSAyNzcuNzE4NzUgMjA4LjMzOTg0NCBMIDI3Ny43MTg3NSAyOTEuNjcxODc1IEMgMjc3LjcxODc1IDMxNC42Nzk2ODggMjU5LjA3MDMxMiAzMzMuMzM5ODQ0IDIzNi4wNTg1OTQgMzMzLjMzOTg0NCBMIDE1Mi43NSAzMzMuMzM5ODQ0IEMgMTA2LjczODI4MSAzMzMuMzM5ODQ0IDY5LjQ0MTQwNiAzNzAuNjQ4NDM4IDY5LjQ0MTQwNiA0MTYuNjcxODc1IEwgNjkuNDQxNDA2IDIyOS4xNzE4NzUgWiBNIDY5LjQyOTY4OCAyMjkuMTcxODc1ICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNsaW5lYXIxKTsiIGQ9Ik0gNjkuNDI5Njg4IDIyOS4xNzE4NzUgQyA2OS40Mjk2ODggMTk0LjY0ODQzOCA5Ny40MTAxNTYgMTY2LjY3MTg3NSAxMzEuOTIxODc1IDE2Ni42NzE4NzUgTCAzMTkuMzc4OTA2IDE2Ni42NzE4NzUgQyAyOTYuMzcxMDk0IDE2Ni42NzE4NzUgMjc3LjcxODc1IDE4NS4zMjgxMjUgMjc3LjcxODc1IDIwOC4zMzk4NDQgTCAyNzcuNzE4NzUgMjkxLjY3MTg3NSBDIDI3Ny43MTg3NSAzMTQuNjc5Njg4IDI1OS4wNzAzMTIgMzMzLjMzOTg0NCAyMzYuMDU4NTk0IDMzMy4zMzk4NDQgTCAxNTIuNzUgMzMzLjMzOTg0NCBDIDEwNi43MzgyODEgMzMzLjMzOTg0NCA2OS40NDE0MDYgMzcwLjY0ODQzOCA2OS40NDE0MDYgNDE2LjY3MTg3NSBMIDY5LjQ0MTQwNiAyMjkuMTcxODc1IFogTSA2OS40Mjk2ODggMjI5LjE3MTg3NSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMik7IiBkPSJNIDY5LjQyOTY4OCA4My4zMjgxMjUgQyA2OS40Mjk2ODggMzcuMzA4NTk0IDEwNi43MzA0NjkgMCAxNTIuNzM4MjgxIDAgTCAzMTkuMzcxMDk0IDAgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgTCAxNTIuNzM4MjgxIDE2Ni42NzE4NzUgQyAxMDYuNzMwNDY5IDE2Ni42NzE4NzUgNjkuNDI5Njg4IDIwMy45ODA0NjkgNjkuNDI5Njg4IDI1MCBaIE0gNjkuNDI5Njg4IDgzLjMyODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMik7IiBkPSJNIDY5LjQyOTY4OCA4My4zMjgxMjUgQyA2OS40Mjk2ODggMzcuMzA4NTk0IDEwNi43MzA0NjkgMCAxNTIuNzM4MjgxIDAgTCAzMTkuMzcxMDk0IDAgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgTCAxNTIuNzM4MjgxIDE2Ni42NzE4NzUgQyAxMDYuNzMwNDY5IDE2Ni42NzE4NzUgNjkuNDI5Njg4IDIwMy45ODA0NjkgNjkuNDI5Njg4IDI1MCBaIE0gNjkuNDI5Njg4IDgzLjMyODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMyk7IiBkPSJNIDY5LjQyOTY4OCA4My4zMjgxMjUgQyA2OS40Mjk2ODggMzcuMzA4NTk0IDEwNi43MzA0NjkgMCAxNTIuNzM4MjgxIDAgTCAzMTkuMzcxMDk0IDAgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgTCAxNTIuNzM4MjgxIDE2Ni42NzE4NzUgQyAxMDYuNzMwNDY5IDE2Ni42NzE4NzUgNjkuNDI5Njg4IDIwMy45ODA0NjkgNjkuNDI5Njg4IDI1MCBaIE0gNjkuNDI5Njg4IDgzLjMyODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMyk7IiBkPSJNIDMxOS4zNzEwOTQgMCBMIDQ0NC4zMzk4NDQgMCBDIDQ2Ny4zNDc2NTYgMCA0ODYgMTguNjUyMzQ0IDQ4NiA0MS42NjAxNTYgTCA0ODYgMTI1LjAxMTcxOSBDIDQ4NiAxNDguMDE5NTMxIDQ2Ny4zNDc2NTYgMTY2LjY3MTg3NSA0NDQuMzM5ODQ0IDE2Ni42NzE4NzUgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgQyAyOTYuMzYzMjgxIDE2Ni42NzE4NzUgMjc3LjcxMDkzOCAxNDguMDE5NTMxIDI3Ny43MTA5MzggMTI1LjAxMTcxOSBMIDI3Ny43MTA5MzggNDEuNjYwMTU2IEMgMjc3LjcxMDkzOCAxOC42NTIzNDQgMjk2LjM2MzI4MSAwIDMxOS4zNzEwOTQgMCBaIE0gMzE5LjM3MTA5NCAwICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWw0KTsiIGQ9Ik0gNDUuMTI4OTA2IDIzNi4xMDkzNzUgTCAxNzcuMDM5MDYyIDIzNi4xMDkzNzUgQyAyMDEuOTY0ODQ0IDIzNi4xMDkzNzUgMjIyLjE3MTg3NSAyNTYuMzE2NDA2IDIyMi4xNzE4NzUgMjgxLjIzODI4MSBMIDIyMi4xNzE4NzUgNDEzLjE5OTIxOSBDIDIyMi4xNzE4NzUgNDM4LjEyNSAyMDEuOTY0ODQ0IDQ1OC4zMjgxMjUgMTc3LjAzOTA2MiA0NTguMzI4MTI1IEwgNDUuMTI4OTA2IDQ1OC4zMjgxMjUgQyAyMC4yMDcwMzEgNDU4LjMyODEyNSAwIDQzOC4xMjUgMCA0MTMuMTk5MjE5IEwgMCAyODEuMjM4MjgxIEMgMCAyNTYuMzE2NDA2IDIwLjIwNzAzMSAyMzYuMTA5Mzc1IDQ1LjEyODkwNiAyMzYuMTA5Mzc1IFogTSA0NS4xMjg5MDYgMjM2LjEwOTM3NSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsNSk7IiBkPSJNIDQ1LjEyODkwNiAyMzYuMTA5Mzc1IEwgMTc3LjAzOTA2MiAyMzYuMTA5Mzc1IEMgMjAxLjk2NDg0NCAyMzYuMTA5Mzc1IDIyMi4xNzE4NzUgMjU2LjMxNjQwNiAyMjIuMTcxODc1IDI4MS4yMzgyODEgTCAyMjIuMTcxODc1IDQxMy4xOTkyMTkgQyAyMjIuMTcxODc1IDQzOC4xMjUgMjAxLjk2NDg0NCA0NTguMzI4MTI1IDE3Ny4wMzkwNjIgNDU4LjMyODEyNSBMIDQ1LjEyODkwNiA0NTguMzI4MTI1IEMgMjAuMjA3MDMxIDQ1OC4zMjgxMjUgMCA0MzguMTI1IDAgNDEzLjE5OTIxOSBMIDAgMjgxLjIzODI4MSBDIDAgMjU2LjMxNjQwNiAyMC4yMDcwMzEgMjM2LjEwOTM3NSA0NS4xMjg5MDYgMjM2LjEwOTM3NSBaIE0gNDUuMTI4OTA2IDIzNi4xMDkzNzUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoMTAwJSwxMDAlLDEwMCUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxNjkuNDgwNDY5IDQxMC43MTA5MzggTCAxMzUuMjMwNDY5IDQxMC43MTA5MzggTCAxMTMuNzMwNDY5IDM3MC4yMzgyODEgQyAxMTIuOTYwOTM4IDM2OC44MjAzMTIgMTEyLjM3MTA5NCAzNjcuNjk5MjE5IDExMS45NjA5MzggMzY2Ljg3MTA5NCBDIDExMS42MDkzNzUgMzY1Ljk4ODI4MSAxMTEuMjE4NzUgMzY0Ljk4MDQ2OSAxMTAuODA4NTk0IDM2My44NTkzNzUgTCAxMTAuNDYwOTM4IDM2My44NTkzNzUgQyAxMDkuOTI5Njg4IDM2NS4yODEyNSAxMDkuNDI5Njg4IDM2Ni40Mjk2ODggMTA4Ljk2MDkzOCAzNjcuMzA4NTk0IEMgMTA4LjQ4ODI4MSAzNjguMTk5MjE5IDEwNy45Mjk2ODggMzY5LjI4OTA2MiAxMDcuMjgxMjUgMzcwLjU4OTg0NCBMIDg0Ljk4MDQ2OSA0MTAuNjk5MjE5IEwgNTIuNjc5Njg4IDQxMC42OTkyMTkgTCA5MS40NDE0MDYgMzQ3LjEyMTA5NCBMIDU1LjMzOTg0NCAyODMuNzE4NzUgTCA4OS4xNDA2MjUgMjgzLjcxODc1IEwgMTA4LjI1IDMxOS44NTE1NjIgQyAxMDkuMDE5NTMxIDMyMS4zMjgxMjUgMTA5LjY3MTg3NSAzMjIuNjI4OTA2IDExMC4xOTkyMTkgMzIzLjc1IEMgMTEwLjc4OTA2MiAzMjQuODA4NTk0IDExMS4zNzg5MDYgMzI2LjA3ODEyNSAxMTEuOTY4NzUgMzI3LjU1ODU5NCBMIDExMi4zMjAzMTIgMzI3LjU1ODU5NCBDIDExMy4xNDA2MjUgMzI1Ljg1MTU2MiAxMTMuNzg5MDYyIDMyNC40ODgyODEgMTE0LjI2OTUzMSAzMjMuNDg4MjgxIEMgMTE0LjgwMDc4MSAzMjIuNDg4MjgxIDExNS41MTE3MTkgMzIxLjE2MDE1NiAxMTYuMzkwNjI1IDMxOS41MTE3MTkgTCAxMzYuMjEwOTM4IDI4My43MzgyODEgTCAxNjguNDIxODc1IDI4My43MzgyODEgTCAxMzEuNzg5MDYyIDM0Ni4xNzE4NzUgTCAxNjkuNDg4MjgxIDQxMC43MTg3NSBaIE0gMTY5LjQ4MDQ2OSA0MTAuNzEwOTM4ICIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="32" height="32" decoding="async"></span><div><strong>Microsoft Excel</strong><small>Models &amp; analysis</small></div></div>
+      <div class="tool"><span class="tool-symbol sheets branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHZpZXdCb3g9IjAgMCA2NCA4OCI+CiAgPHBhdGgKICAgICBkPSJNIDQyLDAgNjQsMjIgNTMsMjQgNDIsMjIgNDAsMTEgWiIKICAgICBmaWxsPSIjMTg4MDM4IiAvPgogIDxwYXRoCiAgICAgZD0iTSA0MiwyMiBWIDAgSCA2IEMgMi42ODUsMCAwLDIuNjg1IDAsNiB2IDc2IGMgMCwzLjMxNSAyLjY4NSw2IDYsNiBoIDUyIGMgMy4zMTUsMCA2LC0yLjY4NSA2LC02IFYgMjIgWiIKICAgICBmaWxsPSIjMzRhODUzIiAvPgogIDxwYXRoCiAgICAgZD0iTSAxMiwzNCBWIDYzIEggNTIgViAzNCBaIE0gMjkuNSw1OCBIIDE3IHYgLTcgaCAxMi41IHogbSAwLC0xMiBIIDE3IFYgMzkgSCAyOS41IFogTSA0Nyw1OCBIIDM0LjUgViA1MSBIIDQ3IFogTSA0Nyw0NiBIIDM0LjUgViAzOSBIIDQ3IFoiCiAgICAgZmlsbD0iI2ZmZiIgLz4KPC9zdmc+Cg==" alt="" width="32" height="32" decoding="async"></span><div><strong>Google Sheets</strong><small>Cloud automation</small></div></div>
+      <div class="tool"><span class="tool-symbol powerbi branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNjMwcHgiIGhlaWdodD0iNjMwcHgiIHZpZXdCb3g9IjAgMCA2MzAgNjMwIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPCEtLSBHZW5lcmF0b3I6IFNrZXRjaCA1My4yICg3MjY0MykgLSBodHRwczovL3NrZXRjaGFwcC5jb20gLS0+CiAgICA8dGl0bGU+UEJJIExvZ288L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTEiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRUJCQjE0IiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNCMjU0MDAiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IHgxPSI1MCUiIHkxPSIwJSIgeDI9IjUwJSIgeTI9IjEwMCUiIGlkPSJsaW5lYXJHcmFkaWVudC0yIj4KICAgICAgICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0Y5RTU4MyIgb2Zmc2V0PSIwJSI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjREU5ODAwIiBvZmZzZXQ9IjEwMCUiPjwvc3RvcD4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDxwYXRoIGQ9Ik0zNDYsNjA0IEwzNDYsNjMwIEwzMjAsNjMwIEwxNTMsNjMwIEMxMzguNjQwNTk3LDYzMCAxMjcsNjE4LjM1OTQwMyAxMjcsNjA0IEwxMjcsMTgzIEMxMjcsMTY4LjY0MDU5NyAxMzguNjQwNTk3LDE1NyAxNTMsMTU3IEwzMjAsMTU3IEMzMzQuMzU5NDAzLDE1NyAzNDYsMTY4LjY0MDU5NyAzNDYsMTgzIEwzNDYsNjA0IFoiIGlkPSJwYXRoLTMiPjwvcGF0aD4KICAgICAgICA8ZmlsdGVyIHg9Ii05LjElIiB5PSItNi4zJSIgd2lkdGg9IjEzNi41JSIgaGVpZ2h0PSIxMTYuOSUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgaWQ9ImZpbHRlci00Ij4KICAgICAgICAgICAgPGZlT2Zmc2V0IGR4PSIyMCIgZHk9IjEwIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIj48L2ZlT2Zmc2V0PgogICAgICAgICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMCIgaW49InNoYWRvd09mZnNldE91dGVyMSIgcmVzdWx0PSJzaGFkb3dCbHVyT3V0ZXIxIj48L2ZlR2F1c3NpYW5CbHVyPgogICAgICAgICAgICA8ZmVDb2xvck1hdHJpeCB2YWx1ZXM9IjAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgMCAwIDAgMC4wNTMwMjExOTc2IDAiIHR5cGU9Im1hdHJpeCIgaW49InNoYWRvd0JsdXJPdXRlcjEiPjwvZmVDb2xvck1hdHJpeD4KICAgICAgICA8L2ZpbHRlcj4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTUiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRjlFNjhCIiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNGM0NEMzIiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8L2RlZnM+CiAgICA8ZyBpZD0iUEJJLUxvZ28iIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJHcm91cCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzcuNTAwMDAwLCAwLjAwMDAwMCkiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiBmaWxsPSJ1cmwoI2xpbmVhckdyYWRpZW50LTEpIiB4PSIyNTYiIHk9IjAiIHdpZHRoPSIyMTkiIGhlaWdodD0iNjMwIiByeD0iMjYiPjwvcmVjdD4KICAgICAgICAgICAgPGcgaWQ9IkNvbWJpbmVkLVNoYXBlIj4KICAgICAgICAgICAgICAgIDx1c2UgZmlsbD0iYmxhY2siIGZpbGwtb3BhY2l0eT0iMSIgZmlsdGVyPSJ1cmwoI2ZpbHRlci00KSIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgICAgICA8dXNlIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtMikiIGZpbGwtcnVsZT0iZXZlbm9kZCIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgPHBhdGggZD0iTTIxOSw2MDQgTDIxOSw2MzAgTDE5Myw2MzAgTDI2LDYzMCBDMTEuNjQwNTk2NSw2MzAgMS43NTg1MTk3NWUtMTUsNjE4LjM1OTQwMyAwLDYwNCBMMCwzNDEgQy0xLjc1ODUxOTc1ZS0xNSwzMjYuNjQwNTk3IDExLjY0MDU5NjUsMzE1IDI2LDMxNSBMMTkzLDMxNSBDMjA3LjM1OTQwMywzMTUgMjE5LDMyNi42NDA1OTcgMjE5LDM0MSBMMjE5LDYwNCBaIiBpZD0iQ29tYmluZWQtU2hhcGUiIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtNSkiPjwvcGF0aD4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==" alt="" width="32" height="32" decoding="async"></span><div><strong>Power BI</strong><small>Business intelligence</small></div></div>
+      <div class="tool"><span class="tool-symbol looker branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHdpZHRoPSIxOTJweCIgaGVpZ2h0PSIxOTJweCIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDE5MiAxOTIiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8cmVjdCB4PSIwIiB5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCgtMS44MzY5NzBlLTE2IDEgLTEgLTEuODM2OTcwZS0xNiAxOTIgLTIuMTMxNjI4ZS0xMykiIGZpbGw9Im5vbmUiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIi8+CjxnPgoJPGc+CgkJPHBhdGggZmlsbD0iIzY2OURGNiIgZD0iTTE1OSwxMzFIOThjLTE0Ljc3LDAtMjMsMTAuMTktMjMsMjFjMCwxMCw3LDIxLDIzLDIxaDYxVjEzMXoiLz4KCQk8Y2lyY2xlIGZpbGw9IiMxQTczRTgiIGN4PSIxNTkiIGN5PSIxNTIiIHI9IjIxIi8+Cgk8L2c+Cgk8Zz4KCQk8cGF0aCBmaWxsPSIjNjY5REY2IiBkPSJNOTYsNzVIMzVjLTE0Ljc3LDAtMjMsMTAuMTktMjMsMjFjMCwxMCw3LDIxLDIzLDIxaDYxVjc1eiIvPgoJCTxjaXJjbGUgZmlsbD0iIzFBNzNFOCIgY3g9Ijk2IiBjeT0iOTYiIHI9IjIxIi8+Cgk8L2c+Cgk8Zz4KCQk8cGF0aCBmaWxsPSIjNjY5REY2IiBkPSJNMTU5LDE5bC02MSwwYy0xNC43NywwLTIzLDEwLjE5LTIzLDIxYzAsMTAsNywyMSwyMywyMWg2MVYxOXoiLz4KCQk8Y2lyY2xlIGZpbGw9IiMxQTczRTgiIGN4PSIxNTkiIGN5PSI0MCIgcj0iMjEiLz4KCTwvZz4KPC9nPgo8L3N2Zz4K" alt="" width="32" height="32" decoding="async"></span><div><strong>Looker Studio</strong><small>Connected reporting</small></div></div>
     </div>
   </section>
   <section class="value-section" id="value" aria-labelledby="value-title">
@@ -581,16 +694,16 @@ h1 .surname { display:block; }
       </div>
       <h3 class="expertise-group-title">Spreadsheet analytics &amp; business intelligence</h3>
       <div class="expertise-grid">
-        <article class="card expertise-card "><header><span class="tool-symbol excel" aria-hidden="true">X</span><h3>Microsoft Excel</h3></header><ul class="skill-list"><li>Advanced formulas &amp; dynamic arrays</li><li>Pivot tables &amp; data transformation</li><li>Forecasting &amp; planning models</li><li>Dashboards &amp; business reporting</li></ul></article>
-        <article class="card expertise-card "><header><span class="tool-symbol sheets" aria-hidden="true">▦</span><h3>Google Sheets</h3></header><ul class="skill-list"><li>Advanced formulas, QUERY &amp; arrays</li><li>Data validation &amp; dynamic reports</li><li>Collaborative analytical models</li><li>Automated reporting workflows</li></ul></article>
-        <article class="card expertise-card "><header><span class="tool-symbol powerbi" aria-hidden="true">▥</span><h3>Power BI</h3></header><ul class="skill-list"><li>DAX &amp; Power Query</li><li>Data modelling &amp; KPI reporting</li><li>Interactive dashboards</li><li>Time intelligence</li></ul></article>
-        <article class="card expertise-card "><header><span class="tool-symbol looker" aria-hidden="true">◎</span><h3>Looker Studio</h3></header><ul class="skill-list"><li>Connected data sources</li><li>Calculated fields</li><li>Interactive visualizations</li><li>Performance dashboards</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol excel branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDg2cHgiIGhlaWdodD0iNTAwcHgiIHZpZXdCb3g9IjAgMCA0ODYgNTAwIiB2ZXJzaW9uPSIxLjEiPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9Ii03NDYuNjU5OTczIiBjeT0iNzgxLjQ0MDAwMiIgZng9Ii03NDYuNjU5OTczIiBmeT0iNzgxLjQ0MDAwMiIgcj0iMTMuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTI4LjMyNTk1MiwtMjkuODA3NjI5LC0yMy4xMTkxNjUsMjEuOTc5ODU5LC0yNTk2LjM4OTg5MywtMzg5MDAuMzA4NTk0KSI+CjxzdG9wIG9mZnNldD0iMC4wNiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDIxLjU2ODYyNyUsNTguNDMxMzczJSwyMi4zNTI5NDElKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjQyIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTYuMDc4NDMxJSw0OC42Mjc0NTElLDE3LjY0NzA1OSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuNyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDguMjM1Mjk0JSwzMy43MjU0OSUsMTAuOTgwMzkyJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSItNzczLjE5MDAwMiIgY3k9Ijc3MS4yNSIgZng9Ii03NzMuMTkwMDAyIiBmeT0iNzcxLjI1IiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMTEuOTc2MTIsLTExLjU4MTM3MSwtOC45NTg1MjYsOS4yNjgwNTksLTIxNTUuMTIwMTE3LC0xNTg1OC44Nzk4ODMpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMi43NDUwOTglLDIzLjEzNzI1NSUsNi4yNzQ1MSUpO3N0b3Atb3BhY2l0eTowLjY5ODAzOTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjk5IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMy4xMzcyNTUlLDI5LjAxOTYwOCUsNy40NTA5OCUpO3N0b3Atb3BhY2l0eTowOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNjkuNDMiIHkxPSIyMTAuMzMwMDAyIiB4Mj0iMjYwLjgzOTk5NiIgeTI9IjIxMC4zMzAwMDIiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMCw1MDIpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMzIuMTU2ODYzJSw4MS45NjA3ODQlLDQ4LjYyNzQ1MSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuMzMiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyOS4wMTk2MDglLDY1LjA5ODAzOSUsMjcuODQzMTM3JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxOTQuMzk5OTk0IiB5MT0iMzM1LjMyOTk4NyIgeDI9IjE5NC4zOTk5OTQiIHkyPSIxNjEuNjc5OTkzIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDAsNTAyKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDE2LjA3ODQzMSUsNTIuMTU2ODYzJSwxOC40MzEzNzMlKTtzdG9wLW9wYWNpdHk6MC4zMDE5NjE7Ii8+CjxzdG9wIG9mZnNldD0iMC41IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjkuMDE5NjA4JSw2NS4wOTgwMzklLDI3Ljg0MzEzNyUpO3N0b3Atb3BhY2l0eTowOyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iODAuNDg5OTk4IiB5MT0iMjk3LjIyMDAwMSIgeDI9IjMxMS40NTAwMTIiIHkyPSI0OTcuNTQwMDA5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDAsNTAyKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDQwJSw4MS41Njg2MjclLDMyLjE1Njg2MyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig1Mi4xNTY4NjMlLDkxLjM3MjU0OSUsNDQuNzA1ODgyJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSItODI0LjEwOTk4NSIgY3k9IjgxMC45ODk5OSIgZng9Ii04MjQuMTA5OTg1IiBmeT0iODEwLjk4OTk5IiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtOS4wMiwtMC4wMDAwMDAwMDAwMDAwMDExMDUsLTAuMDAwMDAwMDAwMDAwMDAyMzM4LDE5LjA5LC03MTIwLjM5OTkwMiwtMTUzNzguNjkwNDMpIj4KPHN0b3Agb2Zmc2V0PSIwLjI5IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMzAuNTg4MjM1JSw3MC41ODgyMzUlLDIzLjEzNzI1NSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig0NC43MDU4ODIlLDgwJSwzOC4wMzkyMTYlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjE4Mi4xMTAwMDEiIHkxPSIzNzciIHgyPSI2OS40MyIgeTI9IjM3NyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwwLDUwMikiPgo8c3RvcCBvZmZzZXQ9IjAuMTgiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig3NS4yOTQxMTglLDg3Ljg0MzEzNyUsNDUuODgyMzUzJSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDgxLjk2MDc4NCUsOTIuMTU2ODYzJSw1OC40MzEzNzMlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9Ii03NjkuMTQwMDE1IiBjeT0iODA4LjkwMDAyNCIgZng9Ii03NjkuMTQwMDE1IiBmeT0iODA4LjkwMDAyNCIgcj0iMTMuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTE2LjkwNzcwMywtMTMuNjgxODE2LDEzLjY0MTEyMywtMTYuODYzNDQ5LC0yMzUyMy4zNjkxNDEsMzMwOS43MDk5NjEpIj4KPHN0b3Agb2Zmc2V0PSIwLjQ0IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoNDcuNDUwOTglLDkxLjM3MjU0OSUsNDIuNzQ1MDk4JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDgxLjU2ODYyNyUsOTIuMTU2ODYzJSw0Ni4yNzQ1MSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InJhZGlhbDQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iLTY3NS42NDAwMTUiIGN5PSI3OTMuMjgwMDI5IiBmeD0iLTY3NS42NDAwMTUiIGZ5PSI3OTMuMjgwMDI5IiByPSIxMy44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxNS45OTE5NjUsMTUuOTk3NTQ3LDQ1LjU0MTUzMywtNDUuNTQ3OTcsLTI1MzE1Ljg0OTYwOSw0NzE3OC4xNzk2ODgpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTIuNTQ5MDIlLDY1Ljg4MjM1MyUsMzYuODYyNzQ1JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMC45NCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMuNTI5NDEyJSwyNi42NjY2NjclLDE2LjQ3MDU4OCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InJhZGlhbDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iLTY1Ny42MTk5OTUiIGN5PSI4NTMuOTg5OTkiIGZ4PSItNjU3LjYxOTk5NSIgZnk9Ijg1My45ODk5OSIgcj0iMTMuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMC4wMDAwMDAwMDAwMDAwMDA2ODYsMTEuMiwxMi45LC0wLjAwMDAwMDAwMDAwMDAwMDc5LC0xMDkwMi44NDk2MDksNzczNC43OTk4MDUpIj4KPHN0b3Agb2Zmc2V0PSIwLjU4IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjAlLDY1LjA5ODAzOSUsMzguNDMxMzczJSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMC45NyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDU5LjYwNzg0MyUsOTQuMTE3NjQ3JSw2OS4wMTk2MDglKTtzdG9wLW9wYWNpdHk6MC4zMDE5NjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPGcgaWQ9InN1cmZhY2UxIj4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMCk7IiBkPSJNIDY5LjQyOTY4OCAxNTkuNzE4NzUgQyA2OS40Mjk2ODggMTI1LjE5OTIxOSA5Ny40MTAxNTYgOTcuMjE4NzUgMTMxLjkyMTg3NSA5Ny4yMTg3NSBMIDQ4Ni4wMTE3MTkgOTcuMjE4NzUgTCA0ODYuMDExNzE5IDQ1OC4zMjgxMjUgQyA0ODYuMDExNzE5IDQ4MS4zMzk4NDQgNDY3LjM1OTM3NSA1MDAgNDQ0LjM1MTU2MiA1MDAgTCAxNTIuNzM4MjgxIDUwMCBDIDEwNi43MzA0NjkgNTAwIDY5LjQyOTY4OCA0NjIuNjkxNDA2IDY5LjQyOTY4OCA0MTYuNjcxODc1IFogTSA2OS40Mjk2ODggMTU5LjcxODc1ICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwxKTsiIGQ9Ik0gNjkuNDI5Njg4IDE1OS43MTg3NSBDIDY5LjQyOTY4OCAxMjUuMTk5MjE5IDk3LjQxMDE1NiA5Ny4yMTg3NSAxMzEuOTIxODc1IDk3LjIxODc1IEwgNDg2LjAxMTcxOSA5Ny4yMTg3NSBMIDQ4Ni4wMTE3MTkgNDU4LjMyODEyNSBDIDQ4Ni4wMTE3MTkgNDgxLjMzOTg0NCA0NjcuMzU5Mzc1IDUwMCA0NDQuMzUxNTYyIDUwMCBMIDE1Mi43MzgyODEgNTAwIEMgMTA2LjczMDQ2OSA1MDAgNjkuNDI5Njg4IDQ2Mi42OTE0MDYgNjkuNDI5Njg4IDQxNi42NzE4NzUgWiBNIDY5LjQyOTY4OCAxNTkuNzE4NzUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjApOyIgZD0iTSA2OS40Mjk2ODggMjI5LjE3MTg3NSBDIDY5LjQyOTY4OCAxOTQuNjQ4NDM4IDk3LjQxMDE1NiAxNjYuNjcxODc1IDEzMS45MjE4NzUgMTY2LjY3MTg3NSBMIDMxOS4zNzg5MDYgMTY2LjY3MTg3NSBDIDI5Ni4zNzEwOTQgMTY2LjY3MTg3NSAyNzcuNzE4NzUgMTg1LjMyODEyNSAyNzcuNzE4NzUgMjA4LjMzOTg0NCBMIDI3Ny43MTg3NSAyOTEuNjcxODc1IEMgMjc3LjcxODc1IDMxNC42Nzk2ODggMjU5LjA3MDMxMiAzMzMuMzM5ODQ0IDIzNi4wNTg1OTQgMzMzLjMzOTg0NCBMIDE1Mi43NSAzMzMuMzM5ODQ0IEMgMTA2LjczODI4MSAzMzMuMzM5ODQ0IDY5LjQ0MTQwNiAzNzAuNjQ4NDM4IDY5LjQ0MTQwNiA0MTYuNjcxODc1IEwgNjkuNDQxNDA2IDIyOS4xNzE4NzUgWiBNIDY5LjQyOTY4OCAyMjkuMTcxODc1ICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNsaW5lYXIxKTsiIGQ9Ik0gNjkuNDI5Njg4IDIyOS4xNzE4NzUgQyA2OS40Mjk2ODggMTk0LjY0ODQzOCA5Ny40MTAxNTYgMTY2LjY3MTg3NSAxMzEuOTIxODc1IDE2Ni42NzE4NzUgTCAzMTkuMzc4OTA2IDE2Ni42NzE4NzUgQyAyOTYuMzcxMDk0IDE2Ni42NzE4NzUgMjc3LjcxODc1IDE4NS4zMjgxMjUgMjc3LjcxODc1IDIwOC4zMzk4NDQgTCAyNzcuNzE4NzUgMjkxLjY3MTg3NSBDIDI3Ny43MTg3NSAzMTQuNjc5Njg4IDI1OS4wNzAzMTIgMzMzLjMzOTg0NCAyMzYuMDU4NTk0IDMzMy4zMzk4NDQgTCAxNTIuNzUgMzMzLjMzOTg0NCBDIDEwNi43MzgyODEgMzMzLjMzOTg0NCA2OS40NDE0MDYgMzcwLjY0ODQzOCA2OS40NDE0MDYgNDE2LjY3MTg3NSBMIDY5LjQ0MTQwNiAyMjkuMTcxODc1IFogTSA2OS40Mjk2ODggMjI5LjE3MTg3NSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMik7IiBkPSJNIDY5LjQyOTY4OCA4My4zMjgxMjUgQyA2OS40Mjk2ODggMzcuMzA4NTk0IDEwNi43MzA0NjkgMCAxNTIuNzM4MjgxIDAgTCAzMTkuMzcxMDk0IDAgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgTCAxNTIuNzM4MjgxIDE2Ni42NzE4NzUgQyAxMDYuNzMwNDY5IDE2Ni42NzE4NzUgNjkuNDI5Njg4IDIwMy45ODA0NjkgNjkuNDI5Njg4IDI1MCBaIE0gNjkuNDI5Njg4IDgzLjMyODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMik7IiBkPSJNIDY5LjQyOTY4OCA4My4zMjgxMjUgQyA2OS40Mjk2ODggMzcuMzA4NTk0IDEwNi43MzA0NjkgMCAxNTIuNzM4MjgxIDAgTCAzMTkuMzcxMDk0IDAgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgTCAxNTIuNzM4MjgxIDE2Ni42NzE4NzUgQyAxMDYuNzMwNDY5IDE2Ni42NzE4NzUgNjkuNDI5Njg4IDIwMy45ODA0NjkgNjkuNDI5Njg4IDI1MCBaIE0gNjkuNDI5Njg4IDgzLjMyODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMyk7IiBkPSJNIDY5LjQyOTY4OCA4My4zMjgxMjUgQyA2OS40Mjk2ODggMzcuMzA4NTk0IDEwNi43MzA0NjkgMCAxNTIuNzM4MjgxIDAgTCAzMTkuMzcxMDk0IDAgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgTCAxNTIuNzM4MjgxIDE2Ni42NzE4NzUgQyAxMDYuNzMwNDY5IDE2Ni42NzE4NzUgNjkuNDI5Njg4IDIwMy45ODA0NjkgNjkuNDI5Njg4IDI1MCBaIE0gNjkuNDI5Njg4IDgzLjMyODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMyk7IiBkPSJNIDMxOS4zNzEwOTQgMCBMIDQ0NC4zMzk4NDQgMCBDIDQ2Ny4zNDc2NTYgMCA0ODYgMTguNjUyMzQ0IDQ4NiA0MS42NjAxNTYgTCA0ODYgMTI1LjAxMTcxOSBDIDQ4NiAxNDguMDE5NTMxIDQ2Ny4zNDc2NTYgMTY2LjY3MTg3NSA0NDQuMzM5ODQ0IDE2Ni42NzE4NzUgTCAzMTkuMzcxMDk0IDE2Ni42NzE4NzUgQyAyOTYuMzYzMjgxIDE2Ni42NzE4NzUgMjc3LjcxMDkzOCAxNDguMDE5NTMxIDI3Ny43MTA5MzggMTI1LjAxMTcxOSBMIDI3Ny43MTA5MzggNDEuNjYwMTU2IEMgMjc3LjcxMDkzOCAxOC42NTIzNDQgMjk2LjM2MzI4MSAwIDMxOS4zNzEwOTQgMCBaIE0gMzE5LjM3MTA5NCAwICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWw0KTsiIGQ9Ik0gNDUuMTI4OTA2IDIzNi4xMDkzNzUgTCAxNzcuMDM5MDYyIDIzNi4xMDkzNzUgQyAyMDEuOTY0ODQ0IDIzNi4xMDkzNzUgMjIyLjE3MTg3NSAyNTYuMzE2NDA2IDIyMi4xNzE4NzUgMjgxLjIzODI4MSBMIDIyMi4xNzE4NzUgNDEzLjE5OTIxOSBDIDIyMi4xNzE4NzUgNDM4LjEyNSAyMDEuOTY0ODQ0IDQ1OC4zMjgxMjUgMTc3LjAzOTA2MiA0NTguMzI4MTI1IEwgNDUuMTI4OTA2IDQ1OC4zMjgxMjUgQyAyMC4yMDcwMzEgNDU4LjMyODEyNSAwIDQzOC4xMjUgMCA0MTMuMTk5MjE5IEwgMCAyODEuMjM4MjgxIEMgMCAyNTYuMzE2NDA2IDIwLjIwNzAzMSAyMzYuMTA5Mzc1IDQ1LjEyODkwNiAyMzYuMTA5Mzc1IFogTSA0NS4xMjg5MDYgMjM2LjEwOTM3NSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsNSk7IiBkPSJNIDQ1LjEyODkwNiAyMzYuMTA5Mzc1IEwgMTc3LjAzOTA2MiAyMzYuMTA5Mzc1IEMgMjAxLjk2NDg0NCAyMzYuMTA5Mzc1IDIyMi4xNzE4NzUgMjU2LjMxNjQwNiAyMjIuMTcxODc1IDI4MS4yMzgyODEgTCAyMjIuMTcxODc1IDQxMy4xOTkyMTkgQyAyMjIuMTcxODc1IDQzOC4xMjUgMjAxLjk2NDg0NCA0NTguMzI4MTI1IDE3Ny4wMzkwNjIgNDU4LjMyODEyNSBMIDQ1LjEyODkwNiA0NTguMzI4MTI1IEMgMjAuMjA3MDMxIDQ1OC4zMjgxMjUgMCA0MzguMTI1IDAgNDEzLjE5OTIxOSBMIDAgMjgxLjIzODI4MSBDIDAgMjU2LjMxNjQwNiAyMC4yMDcwMzEgMjM2LjEwOTM3NSA0NS4xMjg5MDYgMjM2LjEwOTM3NSBaIE0gNDUuMTI4OTA2IDIzNi4xMDkzNzUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoMTAwJSwxMDAlLDEwMCUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxNjkuNDgwNDY5IDQxMC43MTA5MzggTCAxMzUuMjMwNDY5IDQxMC43MTA5MzggTCAxMTMuNzMwNDY5IDM3MC4yMzgyODEgQyAxMTIuOTYwOTM4IDM2OC44MjAzMTIgMTEyLjM3MTA5NCAzNjcuNjk5MjE5IDExMS45NjA5MzggMzY2Ljg3MTA5NCBDIDExMS42MDkzNzUgMzY1Ljk4ODI4MSAxMTEuMjE4NzUgMzY0Ljk4MDQ2OSAxMTAuODA4NTk0IDM2My44NTkzNzUgTCAxMTAuNDYwOTM4IDM2My44NTkzNzUgQyAxMDkuOTI5Njg4IDM2NS4yODEyNSAxMDkuNDI5Njg4IDM2Ni40Mjk2ODggMTA4Ljk2MDkzOCAzNjcuMzA4NTk0IEMgMTA4LjQ4ODI4MSAzNjguMTk5MjE5IDEwNy45Mjk2ODggMzY5LjI4OTA2MiAxMDcuMjgxMjUgMzcwLjU4OTg0NCBMIDg0Ljk4MDQ2OSA0MTAuNjk5MjE5IEwgNTIuNjc5Njg4IDQxMC42OTkyMTkgTCA5MS40NDE0MDYgMzQ3LjEyMTA5NCBMIDU1LjMzOTg0NCAyODMuNzE4NzUgTCA4OS4xNDA2MjUgMjgzLjcxODc1IEwgMTA4LjI1IDMxOS44NTE1NjIgQyAxMDkuMDE5NTMxIDMyMS4zMjgxMjUgMTA5LjY3MTg3NSAzMjIuNjI4OTA2IDExMC4xOTkyMTkgMzIzLjc1IEMgMTEwLjc4OTA2MiAzMjQuODA4NTk0IDExMS4zNzg5MDYgMzI2LjA3ODEyNSAxMTEuOTY4NzUgMzI3LjU1ODU5NCBMIDExMi4zMjAzMTIgMzI3LjU1ODU5NCBDIDExMy4xNDA2MjUgMzI1Ljg1MTU2MiAxMTMuNzg5MDYyIDMyNC40ODgyODEgMTE0LjI2OTUzMSAzMjMuNDg4MjgxIEMgMTE0LjgwMDc4MSAzMjIuNDg4MjgxIDExNS41MTE3MTkgMzIxLjE2MDE1NiAxMTYuMzkwNjI1IDMxOS41MTE3MTkgTCAxMzYuMjEwOTM4IDI4My43MzgyODEgTCAxNjguNDIxODc1IDI4My43MzgyODEgTCAxMzEuNzg5MDYyIDM0Ni4xNzE4NzUgTCAxNjkuNDg4MjgxIDQxMC43MTg3NSBaIE0gMTY5LjQ4MDQ2OSA0MTAuNzEwOTM4ICIvPgo8L2c+Cjwvc3ZnPgo=" alt="" width="32" height="32" decoding="async"></span><h3>Microsoft Excel</h3></header><ul class="skill-list"><li>Advanced formulas &amp; dynamic arrays</li><li>Pivot tables &amp; data transformation</li><li>Forecasting &amp; planning models</li><li>Dashboards &amp; business reporting</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol sheets branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHZpZXdCb3g9IjAgMCA2NCA4OCI+CiAgPHBhdGgKICAgICBkPSJNIDQyLDAgNjQsMjIgNTMsMjQgNDIsMjIgNDAsMTEgWiIKICAgICBmaWxsPSIjMTg4MDM4IiAvPgogIDxwYXRoCiAgICAgZD0iTSA0MiwyMiBWIDAgSCA2IEMgMi42ODUsMCAwLDIuNjg1IDAsNiB2IDc2IGMgMCwzLjMxNSAyLjY4NSw2IDYsNiBoIDUyIGMgMy4zMTUsMCA2LC0yLjY4NSA2LC02IFYgMjIgWiIKICAgICBmaWxsPSIjMzRhODUzIiAvPgogIDxwYXRoCiAgICAgZD0iTSAxMiwzNCBWIDYzIEggNTIgViAzNCBaIE0gMjkuNSw1OCBIIDE3IHYgLTcgaCAxMi41IHogbSAwLC0xMiBIIDE3IFYgMzkgSCAyOS41IFogTSA0Nyw1OCBIIDM0LjUgViA1MSBIIDQ3IFogTSA0Nyw0NiBIIDM0LjUgViAzOSBIIDQ3IFoiCiAgICAgZmlsbD0iI2ZmZiIgLz4KPC9zdmc+Cg==" alt="" width="32" height="32" decoding="async"></span><h3>Google Sheets</h3></header><ul class="skill-list"><li>Advanced formulas, QUERY &amp; arrays</li><li>Data validation &amp; dynamic reports</li><li>Collaborative analytical models</li><li>Automated reporting workflows</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol powerbi branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNjMwcHgiIGhlaWdodD0iNjMwcHgiIHZpZXdCb3g9IjAgMCA2MzAgNjMwIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPCEtLSBHZW5lcmF0b3I6IFNrZXRjaCA1My4yICg3MjY0MykgLSBodHRwczovL3NrZXRjaGFwcC5jb20gLS0+CiAgICA8dGl0bGU+UEJJIExvZ288L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTEiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRUJCQjE0IiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNCMjU0MDAiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IHgxPSI1MCUiIHkxPSIwJSIgeDI9IjUwJSIgeTI9IjEwMCUiIGlkPSJsaW5lYXJHcmFkaWVudC0yIj4KICAgICAgICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0Y5RTU4MyIgb2Zmc2V0PSIwJSI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjREU5ODAwIiBvZmZzZXQ9IjEwMCUiPjwvc3RvcD4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDxwYXRoIGQ9Ik0zNDYsNjA0IEwzNDYsNjMwIEwzMjAsNjMwIEwxNTMsNjMwIEMxMzguNjQwNTk3LDYzMCAxMjcsNjE4LjM1OTQwMyAxMjcsNjA0IEwxMjcsMTgzIEMxMjcsMTY4LjY0MDU5NyAxMzguNjQwNTk3LDE1NyAxNTMsMTU3IEwzMjAsMTU3IEMzMzQuMzU5NDAzLDE1NyAzNDYsMTY4LjY0MDU5NyAzNDYsMTgzIEwzNDYsNjA0IFoiIGlkPSJwYXRoLTMiPjwvcGF0aD4KICAgICAgICA8ZmlsdGVyIHg9Ii05LjElIiB5PSItNi4zJSIgd2lkdGg9IjEzNi41JSIgaGVpZ2h0PSIxMTYuOSUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgaWQ9ImZpbHRlci00Ij4KICAgICAgICAgICAgPGZlT2Zmc2V0IGR4PSIyMCIgZHk9IjEwIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIj48L2ZlT2Zmc2V0PgogICAgICAgICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMCIgaW49InNoYWRvd09mZnNldE91dGVyMSIgcmVzdWx0PSJzaGFkb3dCbHVyT3V0ZXIxIj48L2ZlR2F1c3NpYW5CbHVyPgogICAgICAgICAgICA8ZmVDb2xvck1hdHJpeCB2YWx1ZXM9IjAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgMCAwIDAgMC4wNTMwMjExOTc2IDAiIHR5cGU9Im1hdHJpeCIgaW49InNoYWRvd0JsdXJPdXRlcjEiPjwvZmVDb2xvck1hdHJpeD4KICAgICAgICA8L2ZpbHRlcj4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTUiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRjlFNjhCIiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNGM0NEMzIiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8L2RlZnM+CiAgICA8ZyBpZD0iUEJJLUxvZ28iIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJHcm91cCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzcuNTAwMDAwLCAwLjAwMDAwMCkiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiBmaWxsPSJ1cmwoI2xpbmVhckdyYWRpZW50LTEpIiB4PSIyNTYiIHk9IjAiIHdpZHRoPSIyMTkiIGhlaWdodD0iNjMwIiByeD0iMjYiPjwvcmVjdD4KICAgICAgICAgICAgPGcgaWQ9IkNvbWJpbmVkLVNoYXBlIj4KICAgICAgICAgICAgICAgIDx1c2UgZmlsbD0iYmxhY2siIGZpbGwtb3BhY2l0eT0iMSIgZmlsdGVyPSJ1cmwoI2ZpbHRlci00KSIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgICAgICA8dXNlIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtMikiIGZpbGwtcnVsZT0iZXZlbm9kZCIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgPHBhdGggZD0iTTIxOSw2MDQgTDIxOSw2MzAgTDE5Myw2MzAgTDI2LDYzMCBDMTEuNjQwNTk2NSw2MzAgMS43NTg1MTk3NWUtMTUsNjE4LjM1OTQwMyAwLDYwNCBMMCwzNDEgQy0xLjc1ODUxOTc1ZS0xNSwzMjYuNjQwNTk3IDExLjY0MDU5NjUsMzE1IDI2LDMxNSBMMTkzLDMxNSBDMjA3LjM1OTQwMywzMTUgMjE5LDMyNi42NDA1OTcgMjE5LDM0MSBMMjE5LDYwNCBaIiBpZD0iQ29tYmluZWQtU2hhcGUiIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtNSkiPjwvcGF0aD4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==" alt="" width="32" height="32" decoding="async"></span><h3>Power BI</h3></header><ul class="skill-list"><li>DAX &amp; Power Query</li><li>Data modelling &amp; KPI reporting</li><li>Interactive dashboards</li><li>Time intelligence</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol looker branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHdpZHRoPSIxOTJweCIgaGVpZ2h0PSIxOTJweCIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDE5MiAxOTIiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8cmVjdCB4PSIwIiB5PSIwIiB0cmFuc2Zvcm09Im1hdHJpeCgtMS44MzY5NzBlLTE2IDEgLTEgLTEuODM2OTcwZS0xNiAxOTIgLTIuMTMxNjI4ZS0xMykiIGZpbGw9Im5vbmUiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIi8+CjxnPgoJPGc+CgkJPHBhdGggZmlsbD0iIzY2OURGNiIgZD0iTTE1OSwxMzFIOThjLTE0Ljc3LDAtMjMsMTAuMTktMjMsMjFjMCwxMCw3LDIxLDIzLDIxaDYxVjEzMXoiLz4KCQk8Y2lyY2xlIGZpbGw9IiMxQTczRTgiIGN4PSIxNTkiIGN5PSIxNTIiIHI9IjIxIi8+Cgk8L2c+Cgk8Zz4KCQk8cGF0aCBmaWxsPSIjNjY5REY2IiBkPSJNOTYsNzVIMzVjLTE0Ljc3LDAtMjMsMTAuMTktMjMsMjFjMCwxMCw3LDIxLDIzLDIxaDYxVjc1eiIvPgoJCTxjaXJjbGUgZmlsbD0iIzFBNzNFOCIgY3g9Ijk2IiBjeT0iOTYiIHI9IjIxIi8+Cgk8L2c+Cgk8Zz4KCQk8cGF0aCBmaWxsPSIjNjY5REY2IiBkPSJNMTU5LDE5bC02MSwwYy0xNC43NywwLTIzLDEwLjE5LTIzLDIxYzAsMTAsNywyMSwyMywyMWg2MVYxOXoiLz4KCQk8Y2lyY2xlIGZpbGw9IiMxQTczRTgiIGN4PSIxNTkiIGN5PSI0MCIgcj0iMjEiLz4KCTwvZz4KPC9nPgo8L3N2Zz4K" alt="" width="32" height="32" decoding="async"></span><h3>Looker Studio</h3></header><ul class="skill-list"><li>Connected data sources</li><li>Calculated fields</li><li>Interactive visualizations</li><li>Performance dashboards</li></ul></article>
       </div>
       <h3 class="expertise-group-title">Database, programming &amp; automation</h3>
       <div class="expertise-grid">
-        <article class="card expertise-card sql-card"><header><span class="tool-symbol sql-mark" aria-hidden="true">SQL</span><h3>SQL</h3></header><ul class="skill-list"><li>SELECT, DISTINCT, WHERE &amp; ORDER BY</li><li>AND, OR, IN, BETWEEN &amp; LIKE</li><li>COUNT, SUM, AVG, MIN &amp; MAX</li><li>GROUP BY &amp; HAVING</li><li>NULL handling</li><li>INNER, LEFT, RIGHT &amp; FULL JOIN</li><li>Subqueries</li><li>INSERT, UPDATE &amp; DELETE</li><li>Primary &amp; foreign keys, constraints</li><li>Relational database design &amp; normalization</li></ul></article>
-        <article class="card expertise-card "><header><span class="tool-symbol python-mark" aria-hidden="true">Py</span><h3>Python</h3></header><ul class="skill-list"><li>Data processing with pandas</li><li>File management &amp; search utilities</li><li>Automation scripts</li><li>AI-assisted solution development</li></ul></article>
-        <article class="card expertise-card "><header><span class="tool-symbol script-mark" aria-hidden="true">&lt;/&gt;</span><h3>Google Apps Script</h3></header><ul class="skill-list"><li>Spreadsheet automation</li><li>Scheduled triggers</li><li>Automated email alerts</li><li>Report generation</li></ul></article>
+        <article class="card expertise-card sql-card"><header><span class="tool-symbol sql-mark" aria-hidden="true"><span class="db-symbol"></span></span><h3>SQL</h3></header><ul class="skill-list"><li>SELECT, DISTINCT, WHERE &amp; ORDER BY</li><li>AND, OR, IN, BETWEEN &amp; LIKE</li><li>COUNT, SUM, AVG, MIN &amp; MAX</li><li>GROUP BY &amp; HAVING</li><li>NULL handling</li><li>INNER, LEFT, RIGHT &amp; FULL JOIN</li><li>Subqueries</li><li>INSERT, UPDATE &amp; DELETE</li><li>Primary &amp; foreign keys, constraints</li><li>Relational database design &amp; normalization</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol python-mark branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgdmVyc2lvbj0iMS4xIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOmNjPSJodHRwOi8vd2ViLnJlc291cmNlLm9yZy9jYy8iIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyIgeG1sbnM6c3ZnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiIHdpZHRoPSIxMTBweCIgaGVpZ2h0PSIxMTBweCIgdmlld0JveD0iMC4yMSAtMC4wNzcgMTEwIDExMCIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwLjIxIC0wLjA3NyAxMTAgMTEwIiB4bWw6c3BhY2U9InByZXNlcnZlIj48bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzFfIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjYzLjgxNTkiIHkxPSI1Ni42ODI5IiB4Mj0iMTE4LjQ5MzQiIHkyPSIxLjgyMjUiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgLTUzLjI5NzQgNjYuNDMyMSkiPiA8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiMzODdFQjgiLz4gPHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMzY2OTk0Ii8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBmaWxsPSJ1cmwoI1NWR0lEXzFfKSIgZD0iTTU1LjAyMy0wLjA3N2MtMjUuOTcxLDAtMjYuMjUsMTAuMDgxLTI2LjI1LDEyLjE1NmMwLDMuMTQ4LDAsMTIuNTk0LDAsMTIuNTk0aDI2Ljc1djMuNzgxIGMwLDAtMjcuODUyLDAtMzcuMzc1LDBjLTcuOTQ5LDAtMTcuOTM4LDQuODMzLTE3LjkzOCwyNi4yNWMwLDE5LjY3Myw3Ljc5MiwyNy4yODEsMTUuNjU2LDI3LjI4MWMyLjMzNSwwLDkuMzQ0LDAsOS4zNDQsMCBzMC05Ljc2NSwwLTEzLjEyNWMwLTUuNDkxLDIuNzIxLTE1LjY1NiwxNS40MDYtMTUuNjU2YzE1LjkxLDAsMTkuOTcxLDAsMjYuNTMxLDBjMy45MDIsMCwxNC45MDYtMS42OTYsMTQuOTA2LTE0LjQwNiBjMC0xMy40NTIsMC0xNy44OSwwLTI0LjIxOUM4Mi4wNTQsMTEuNDI2LDgxLjUxNS0wLjA3Nyw1NS4wMjMtMC4wNzd6IE00MC4yNzMsOC4zOTJjMi42NjIsMCw0LjgxMywyLjE1LDQuODEzLDQuODEzIGMwLDIuNjYxLTIuMTUxLDQuODEzLTQuODEzLDQuODEzcy00LjgxMy0yLjE1MS00LjgxMy00LjgxM0MzNS40NiwxMC41NDIsMzcuNjExLDguMzkyLDQwLjI3Myw4LjM5MnoiLz48bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzJfIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9Ijk3LjA0NDQiIHkxPSIyMS42MzIxIiB4Mj0iMTU1LjY2NjUiIHkyPSItMzQuNTMwOCIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAtNTMuMjk3NCA2Ni40MzIxKSI+IDxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6I0ZGRTA1MiIvPiA8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkMzMzEiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjU1ZHSURfMl8pIiBkPSJNNTUuMzk3LDEwOS45MjNjMjUuOTU5LDAsMjYuMjgyLTEwLjI3MSwyNi4yODItMTIuMTU2YzAtMy4xNDgsMC0xMi41OTQsMC0xMi41OTRINTQuODk3di0zLjc4MSBjMCwwLDI4LjAzMiwwLDM3LjM3NSwwYzguMDA5LDAsMTcuOTM4LTQuOTU0LDE3LjkzOC0yNi4yNWMwLTIzLjMyMi0xMC41MzgtMjcuMjgxLTE1LjY1Ni0yNy4yODFjLTIuMzM2LDAtOS4zNDQsMC05LjM0NCwwIHMwLDEwLjIxNiwwLDEzLjEyNWMwLDUuNDkxLTIuNjMxLDE1LjY1Ni0xNS40MDYsMTUuNjU2Yy0xNS45MSwwLTE5LjQ3NiwwLTI2LjUzMiwwYy0zLjg5MiwwLTE0LjkwNiwxLjg5Ni0xNC45MDYsMTQuNDA2IGMwLDE0LjQ3NSwwLDE4LjI2NSwwLDI0LjIxOUMyOC4zNjYsMTAwLjQ5NywzMS41NjIsMTA5LjkyMyw1NS4zOTcsMTA5LjkyM3ogTTcwLjE0OCwxMDEuNDU0Yy0yLjY2MiwwLTQuODEzLTIuMTUxLTQuODEzLTQuODEzIHMyLjE1LTQuODEzLDQuODEzLTQuODEzYzIuNjYxLDAsNC44MTMsMi4xNTEsNC44MTMsNC44MTNTNzIuODA5LDEwMS40NTQsNzAuMTQ4LDEwMS40NTR6Ii8+PC9zdmc+" alt="" width="32" height="32" decoding="async"></span><h3>Python</h3></header><ul class="skill-list"><li>Data processing with pandas</li><li>File management &amp; search utilities</li><li>Automation scripts</li><li>AI-assisted solution development</li></ul></article>
+        <article class="card expertise-card "><header><span class="tool-symbol script-mark branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiPgo8cmVjdCBmaWxsPSIjZWE0MzM1IiB4PSIyNy41MyIgeT0iMzI4LjkiIHdpZHRoPSIzNzMiIGhlaWdodD0iMTA3IiByeD0iNTMuNSIvPgo8cmVjdCBmaWxsPSIjZmJiYzA0IiB4PSI1My4zMyIgeT0iMjUwLjk0IiB3aWR0aD0iMzczIiBoZWlnaHQ9IjEwNyIgcng9IjUzLjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NC45MSA2OTEuNzIpIHJvdGF0ZSgtMTQ0KSIvPgo8cmVjdCBmaWxsPSIjMzRhODUzIiB4PSIxMjAuNTMiIHk9IjIwMS45IiB3aWR0aD0iMzczIiBoZWlnaHQ9IjEwNyIgcng9IjUzLjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1NS4wNSAtMTE1LjUzKSByb3RhdGUoNzIpIi8+CjxyZWN0IGZpbGw9IiM0Mjg1ZjQiIHg9IjIwMi41MyIgeT0iMjAxLjkiIHdpZHRoPSIzNzMiIGhlaWdodD0iMTA3IiByeD0iNTMuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjUuOTIgNTQ2LjQ2KSByb3RhdGUoLTcyKSIvPgo8ZyBmaWxsPSIjZmZmIj4KPGNpcmNsZSBjeD0iMjY1Ljg0IiBjeT0iMTI5LjI4IiByPSIyNi43Ii8+CjxjaXJjbGUgY3g9IjEzMS40NCIgY3k9IjIyNS40NCIgcj0iMjYuNyIvPgkKPGNpcmNsZSBjeD0iODEuMzYiIGN5PSIzODIuNiIgcj0iMjYuNyIvPgo8Y2lyY2xlIGN4PSIzNDguMjIiIGN5PSIzODEuNjQiIHI9IjI2LjciLz4KPGNpcmNsZSBjeD0iNDMwLjY3IiBjeT0iMTI3Ljg5IiByPSIyNi43Ii8+CjwvZz4KPC9zdmc+Cg==" alt="" width="32" height="32" decoding="async"></span><h3>Google Apps Script</h3></header><ul class="skill-list"><li>Spreadsheet automation</li><li>Scheduled triggers</li><li>Automated email alerts</li><li>Report generation</li></ul></article>
       </div>
       <h3 class="expertise-group-title">Analytical &amp; business expertise</h3>
       <div class="card business-skills">
@@ -678,8 +791,8 @@ h1 .surname { display:block; }
       </div>
       <div class="contact-grid">
         <a class="card contact-card" id="email-card" hidden><span class="contact-icon" aria-hidden="true">@</span><span class="channel-text"><strong>Email me</strong><small id="email-display">Send a message</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
-        <a class="card contact-card" id="linkedin-card" target="_blank" rel="noopener noreferrer" hidden><span class="contact-icon" aria-hidden="true">in</span><span class="channel-text"><strong>LinkedIn</strong><small>Connect professionally</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
-        <a class="card contact-card" href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer"><span class="contact-icon" aria-hidden="true">&lt;/&gt;</span><span class="channel-text"><strong>GitHub</strong><small>Explore my repositories</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        <a class="card contact-card" id="linkedin-card" target="_blank" rel="noopener noreferrer" hidden><span class="contact-icon branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgaGVpZ2h0PSI3MiIgdmlld0JveD0iMCAwIDcyIDcyIiB3aWR0aD0iNzIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNOCw3MiBMNjQsNzIgQzY4LjQxODI3OCw3MiA3Miw2OC40MTgyNzggNzIsNjQgTDcyLDggQzcyLDMuNTgxNzIyIDY4LjQxODI3OCwtOC4xMTYyNDUwMWUtMTYgNjQsMCBMOCwwIEMzLjU4MTcyMiw4LjExNjI0NTAxZS0xNiAtNS40MTA4MzAwMWUtMTYsMy41ODE3MjIgMCw4IEwwLDY0IEM1LjQxMDgzMDAxZS0xNiw2OC40MTgyNzggMy41ODE3MjIsNzIgOCw3MiBaIiBmaWxsPSIjMDA3RUJCIi8+PHBhdGggZD0iTTYyLDYyIEw1MS4zMTU2MjUsNjIgTDUxLjMxNTYyNSw0My44MDIxMTQ5IEM1MS4zMTU2MjUsMzguODEyNzU0MiA0OS40MTk3OTE3LDM2LjAyNDUzMjMgNDUuNDcwNzAzMSwzNi4wMjQ1MzIzIEM0MS4xNzQ2MDk0LDM2LjAyNDUzMjMgMzguOTMwMDc4MSwzOC45MjYxMTAzIDM4LjkzMDA3ODEsNDMuODAyMTE0OSBMMzguOTMwMDc4MSw2MiBMMjguNjMzMzMzMyw2MiBMMjguNjMzMzMzMywyNy4zMzMzMzMzIEwzOC45MzAwNzgxLDI3LjMzMzMzMzMgTDM4LjkzMDA3ODEsMzIuMDAyOTI4MyBDMzguOTMwMDc4MSwzMi4wMDI5MjgzIDQyLjAyNjA0MTcsMjYuMjc0MjE1MSA0OS4zODI1NTIxLDI2LjI3NDIxNTEgQzU2LjczNTY3NzEsMjYuMjc0MjE1MSA2MiwzMC43NjQ0NzA1IDYyLDQwLjA1MTIxMiBMNjIsNjIgWiBNMTYuMzQ5MzQ5LDIyLjc5NDAxMzMgQzEyLjg0MjA1NzMsMjIuNzk0MDEzMyAxMCwxOS45Mjk2NTY3IDEwLDE2LjM5NzAwNjcgQzEwLDEyLjg2NDM1NjYgMTIuODQyMDU3MywxMCAxNi4zNDkzNDksMTAgQzE5Ljg1NjY0MDYsMTAgMjIuNjk3MDA1MiwxMi44NjQzNTY2IDIyLjY5NzAwNTIsMTYuMzk3MDA2NyBDMjIuNjk3MDA1MiwxOS45Mjk2NTY3IDE5Ljg1NjY0MDYsMjIuNzk0MDEzMyAxNi4zNDkzNDksMjIuNzk0MDEzMyBaIE0xMS4wMzI1NTIxLDYyIEwyMS43Njk0MDEsNjIgTDIxLjc2OTQwMSwyNy4zMzMzMzMzIEwxMS4wMzI1NTIxLDI3LjMzMzMzMzMgTDExLjAzMjU1MjEsNjIgWiIgZmlsbD0iI0ZGRiIvPjwvZz48L3N2Zz4=" alt="" width="32" height="32" decoding="async"></span><span class="channel-text"><strong>LinkedIn</strong><small>Connect professionally</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+        <a class="card contact-card" href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer"><span class="contact-icon branded-symbol" aria-hidden="true"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTggMEMzLjU4IDAgMCAzLjU4IDAgOEMwIDExLjU0IDIuMjkgMTQuNTMgNS40NyAxNS41OUM1Ljg3IDE1LjY2IDYuMDIgMTUuNDIgNi4wMiAxNS4yMUM2LjAyIDE1LjAyIDYuMDEgMTQuMzkgNi4wMSAxMy43MkM0IDE0LjA5IDMuNDggMTMuMjMgMy4zMiAxMi43OEMzLjIzIDEyLjU1IDIuODQgMTEuODQgMi41IDExLjY1QzIuMjIgMTEuNSAxLjgyIDExLjEzIDIuNDkgMTEuMTJDMy4xMiAxMS4xMSAzLjU3IDExLjcgMy43MiAxMS45NEM0LjQ0IDEzLjE1IDUuNTkgMTIuODEgNi4wNSAxMi42QzYuMTIgMTIuMDggNi4zMyAxMS43MyA2LjU2IDExLjUzQzQuNzggMTEuMzMgMi45MiAxMC42NCAyLjkyIDcuNThDMi45MiA2LjcxIDMuMjMgNS45OSAzLjc0IDUuNDNDMy42NiA1LjIzIDMuMzggNC40MSAzLjgyIDMuMzFDMy44MiAzLjMxIDQuNDkgMy4xIDYuMDIgNC4xM0M2LjY2IDMuOTUgNy4zNCAzLjg2IDguMDIgMy44NkM4LjcgMy44NiA5LjM4IDMuOTUgMTAuMDIgNC4xM0MxMS41NSAzLjA5IDEyLjIyIDMuMzEgMTIuMjIgMy4zMUMxMi42NiA0LjQxIDEyLjM4IDUuMjMgMTIuMyA1LjQzQzEyLjgxIDUuOTkgMTMuMTIgNi43IDEzLjEyIDcuNThDMTMuMTIgMTAuNjUgMTEuMjUgMTEuMzMgOS40NyAxMS41M0M5Ljc2IDExLjc4IDEwLjAxIDEyLjI2IDEwLjAxIDEzLjAxQzEwLjAxIDE0LjA4IDEwIDE0Ljk0IDEwIDE1LjIxQzEwIDE1LjQyIDEwLjE1IDE1LjY3IDEwLjU1IDE1LjU5QzEzLjcxIDE0LjUzIDE2IDExLjUzIDE2IDhDMTYgMy41OCAxMi40MiAwIDggMFoiIHRyYW5zZm9ybT0ic2NhbGUoNjQpIiBmaWxsPSIjMUIxRjIzIi8+Cjwvc3ZnPgo=" alt="" width="32" height="32" decoding="async"></span><span class="channel-text"><strong>GitHub</strong><small>Explore my repositories</small></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -746,6 +859,31 @@ try {
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script>
+(() => {
+  const system=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=false;
+  try{paused=localStorage.getItem('mc-motion')==='paused';}catch(_){}
+  const listeners=new Set();
+  const button=document.getElementById('motion-toggle'),label=document.getElementById('motion-label');
+  const state={get matches(){return system.matches||paused;},addEventListener(type,fn){if(type==='change')listeners.add(fn);}};
+  window.portfolioMotion=state;
+  function sync(notify=true){
+    document.documentElement.dataset.motion=state.matches?'paused':'active';
+    button.setAttribute('aria-pressed',String(state.matches));
+    button.disabled=system.matches;
+    label.textContent=system.matches?'Motion reduced (device setting)':paused?'Resume motion':'Pause motion';
+    if(notify)listeners.forEach(fn=>fn({matches:state.matches}));
+  }
+  button.addEventListener('click',()=>{
+    paused=!paused;
+    try{localStorage.setItem('mc-motion',paused?'paused':'active');}catch(_){}
+    sync();
+  });
+  system.addEventListener?.('change',()=>sync());
+  sync(false);
+})();
+</script>
+<script>
 /* V2 interactions — self-contained, no external libraries. */
 (() => {
   const dialog = document.getElementById('command-dialog');
@@ -807,7 +945,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   updateScroll();
 
   // Reveal numeric counts only once. Reduced-motion users see final values immediately.
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.portfolioMotion;
   const counters = [...document.querySelectorAll('[data-count]')];
   if ('IntersectionObserver' in window && !reduce.matches) {
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -830,7 +968,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const visual = canvas.parentElement;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = window.portfolioMotion;
   let w=0,h=0,dpr=1,px=0,py=0,tx=0,ty=0,visible=true,lastFrame=0,raf=0;
   const PI=Math.PI;
   const nodes=[[-.79,-.7],[-.2,-.82],[.48,-.77],[.79,-.15],[.4,.48],[-.2,.68],[-.86,.3],[-.38,-.15],[.13,.1],[.68,.73],[.09,-.4]];
@@ -850,9 +988,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const teal=light?'12,122,154':'54,225,250';
     const violet=light?'108,74,186':'148,119,255';
     const ink=light?'29,65,94':'110,175,205';
-    const cx=w*.41+px*9, cy=h*.27+py*7;
+    const cx=w*.41+px*18, cy=h*.27+py*12+Math.sin(time*.8)*h*.016;
     const sx=w*.26,sy=h*.125, gap=h*.23;
-    const pt=(x,y,z=0)=>[cx+(x-y)*sx*.76,cy+(x+y)*sy*.65+z*gap];
+    const theta=.105*Math.sin(time*.52);
+    const pt=(x,y,z=0)=>{const u=x*Math.cos(theta)-y*Math.sin(theta),v=x*Math.sin(theta)+y*Math.cos(theta);return [cx+(u-v)*sx*.76,cy+(u+v)*sy*.65+z*gap+Math.sin(time*1.18+z*.9)*h*.013];};
     const rgba=(rgb,a)=>'rgba('+rgb+','+a+')';
     function line(a,b,color,width=1){ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();}
     function polygon(points,fill,stroke,blur=0){
@@ -864,23 +1003,44 @@ document.getElementById('year').textContent = new Date().getFullYear();
     function dot(a,r,color,blur=0){ctx.save();ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.beginPath();ctx.arc(a[0],a[1],r,0,PI*2);ctx.fill();ctx.restore();}
     ctx.clearRect(0,0,w,h);
     const glow=ctx.createRadialGradient(cx,cy+h*.18,5,cx,cy+h*.18,w*.48);
-    glow.addColorStop(0,rgba(teal,light?.095:.12));glow.addColorStop(1,rgba(teal,0));
+    glow.addColorStop(0,rgba(teal,light?.12:.20));glow.addColorStop(1,rgba(teal,0));
     ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+    // Dimensional orbital guide tracks and traveling data packets.
+    const orbitCenter=[cx,cy+h*.235];
+    for(let i=0;i<2;i++){
+      const rx=w*(i?.405:.34),ry=h*(i?.29:.25),rot=i?.25:-.28;
+      ctx.beginPath();ctx.ellipse(orbitCenter[0],orbitCenter[1],rx,ry,rot,0,PI*2);
+      ctx.strokeStyle=rgba(i?violet:teal,light?.19:.27);ctx.lineWidth=1;ctx.stroke();
+      for(let j=0;j<3;j++){
+        const a=time*(i?-.65:.88)+j*PI*2/3+i*.6;
+        const x=rx*Math.cos(a),y=ry*Math.sin(a);
+        dot([orbitCenter[0]+x*Math.cos(rot)-y*Math.sin(rot),orbitCenter[1]+x*Math.sin(rot)+y*Math.cos(rot)],2.9,rgba(i?violet:teal,.85),light?0:14);
+      }
+    }
     // Three translucent isometric planes, connected along their vertices.
     const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
-    for(const [x,y] of corners)line(pt(x,y,0),pt(x,y,2),rgba(teal,.22),.8);
+    for(const [i,[x,y]] of corners.entries()){
+      line(pt(x,y,0),pt(x,y,2),rgba(teal,.36),1);
+      const z=(time*.47+i*.54)%2;
+      dot(pt(x,y,z),3.0,rgba(i%2?violet:teal,.95),light?0:13);
+    }
     for(let z=2;z>=0;z--) {
       const plane=corners.map(([x,y])=>pt(x,y,z));
       polygon(plane.map(([x,y])=>[x,y+5]),rgba(teal,.04),rgba(teal,.23));
-      polygon(plane,rgba(z===1?violet:teal,light?.045:.07),rgba(z===1?violet:teal,.72),light?0:10);
+      polygon(plane,rgba(z===1?violet:teal,light?.07:.12),rgba(z===1?violet:teal,.92),light?0:13);
       for(let i=-.8;i<=.81;i+=.2){
         line(pt(-1,i,z),pt(1,i,z),rgba(ink,.13),.65);
         line(pt(i,-1,z),pt(i,1,z),rgba(ink,.13),.65);
       }
+      // A scanning beam sweeps across each analytical layer.
+      const scan=-1+(time*.58+z*.36)%2;
+      const end=Math.min(1,scan+.14);
+      polygon([pt(scan,-1,z),pt(end,-1,z),pt(end,1,z),pt(scan,1,z)],rgba(z===1?violet:teal,light?.09:.16),null);
+      line(pt(scan,-1,z),pt(scan,1,z),rgba(z===1?violet:teal,.78),1.6);
       if(z===2) {
         const heights=[.11,.25,.17,.31,.23,.41,.32,.53,.42,.64,.5];
         heights.forEach((val,i)=>{
-          const x=-.84+i*.153,y=.18,half=.046,top=z-val*(1+.035*Math.sin(time*1.8+i));
+          const x=-.84+i*.153,y=.18,half=.046,top=z-val*(1+.26*Math.sin(time*2.05+i*.63));
           const a=pt(x-half,y,z),b=pt(x+half,y,z),c=pt(x+half,y,top),d=pt(x-half,y,top);
           polygon([a,b,c,d],rgba(teal,.20),rgba(teal,.68),light?0:4);
           polygon([b,pt(x+half,y-.10,z),pt(x+half,y-.10,top),c],rgba(teal,.11),rgba(teal,.53));
@@ -889,15 +1049,28 @@ document.getElementById('year').textContent = new Date().getFullYear();
       } else if(z===1) {
         for(let iy=0;iy<24;iy++)for(let ix=0;ix<27;ix++){
           const x=-.94+ix/26*1.88,y=-.94+iy/23*1.88;
-          const wave=.12+.19*Math.sin(x*4+y*2.2+time*.7)*Math.cos(y*3.4-time*.55);
+          const wave=.14+.24*Math.sin(x*4+y*2.2+time*1.4)*Math.cos(y*3.4-time*.9);
           const a=pt(x,y,z-wave);dot(a,light?1:1.15,rgba(teal,.30+.46*Math.max(0,wave+.2)));
         }
       } else {
-        for(const [i,j] of edges)line(pt(...nodes[i],0),pt(...nodes[j],0),rgba(teal,.66),1);
+        edges.forEach(([i,j],k)=>{
+          const a=pt(...nodes[i],0),b=pt(...nodes[j],0);
+          line(a,b,rgba(teal,.70),1.1);
+          if(k%2===0){
+            const f=(time*.38+k*.173)%1;
+            const packet=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+            dot(packet,2.7,rgba(k%4===0?violet:teal,1),light?0:13);
+          }
+        });
         nodes.forEach((node,i)=>{
           const a=pt(...node,0),pulse=1+.18*Math.sin(time*2+i);
           dot(a,i===8?7*pulse:3.6*pulse,rgba(teal,light?.94:.97),light?0:13);
-          if(i===8) {ctx.beginPath();ctx.arc(...a,14+2*Math.sin(time*2),0,PI*2);ctx.strokeStyle=rgba(teal,.52);ctx.stroke();}
+          if(i===8) {
+            for(let ripple=0;ripple<2;ripple++){
+              const f=(time*.42+ripple*.5)%1;
+              ctx.beginPath();ctx.arc(...a,8+f*29,0,PI*2);ctx.strokeStyle=rgba(teal,(1-f)*.79);ctx.lineWidth=1.4;ctx.stroke();
+            }
+          }
         });
       }
     }
@@ -908,7 +1081,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       dot(a,2.5,rgba(teal,.92),5);
     }
     for(let i=0;i<17;i++){
-      const x=(Math.sin(i*71.71)*.5+.5)*w,y=(Math.cos(i*37.31)*.5+.5)*h;
+      const x=(Math.sin(i*71.71+time*.10)*.5+.5)*w,y=(Math.cos(i*37.31+time*.07)*.5+.5)*h;
       dot([x,y],i%4===0?1.6:.8,rgba(i%3===0?violet:teal,.24+.15*Math.sin(time+i)));
     }
   }
@@ -929,6 +1102,165 @@ document.getElementById('year').textContent = new Date().getFullYear();
   new MutationObserver(()=>draw(performance.now())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   reduced.addEventListener?.('change',()=>{draw(0);start();});
   resize();start();
+})();
+
+</script>
+<script>
+/* V3 motion controller: shared preferences, one-shot reveals, visible-only borders,
+   lightweight pointer effects, progressive timeline and a paused-offscreen network. */
+(() => {
+  const reduce=window.portfolioMotion;
+  const fine=matchMedia('(hover: hover) and (pointer: fine)');
+  const cards=[...document.querySelectorAll('.hero-scale .card,.approach-section .mini,.value-card,.impact-card,.expertise-card,.journey-card,.contact-card,.contact-resume')];
+  const reveals=[...document.querySelectorAll('.hero-scale .card,.approach-section .card,.toolkit-inner,.section-heading,.value-card,.impact-card,.expertise-card,.business-skills,.journey-entry,.contact-resume,.contact-card')];
+  const neon=[...document.querySelectorAll('.value-feature,.impact-card.featured,.journey-entry.current .journey-card,.contact-resume')];
+  const visible=(el)=>{const r=el.getBoundingClientRect();return r.bottom>0 && r.top<innerHeight;};
+  if ('IntersectionObserver' in window) {
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        const el=entry.target;
+        el.classList.remove('v3-await');
+        if(!reduce.matches){
+          el.classList.add('v3-enter');
+          el.addEventListener('animationend',()=>el.classList.remove('v3-enter'),{once:true});
+        }
+        revealObserver.unobserve(el);
+      });
+    },{threshold:.08,rootMargin:'0px 0px -15px 0px'});
+    reveals.forEach((el,i)=>{
+      if(el.hidden||visible(el)||el.getBoundingClientRect().top<0||reduce.matches)return;
+      el.style.setProperty('--v3-delay',((i%4)*65)+'ms');
+      el.classList.add('v3-await');revealObserver.observe(el);
+      el.addEventListener('focusin',()=>{el.classList.remove('v3-await');revealObserver.unobserve(el);},{once:true});
+    });
+    const borderObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>entry.target.classList.toggle('v3-in-view',entry.isIntersecting&&!document.hidden&&!reduce.matches&&fine.matches));
+    },{threshold:.10});
+    neon.forEach(el=>{el.classList.add('v3-neon');borderObserver.observe(el);});
+    document.addEventListener('visibilitychange',()=>{
+      neon.forEach(el=>el.classList.toggle('v3-in-view',!document.hidden&&visible(el)&&!reduce.matches&&fine.matches));
+    });
+  }
+  // Local card lighting + subtle position-based perspective; never hide content.
+  cards.forEach(card=>{
+    card.classList.add('v3-interactive-card');
+    let raf=0,last=null;
+    const clear=()=>{
+      if(raf)cancelAnimationFrame(raf);raf=0;last=null;
+      card.classList.remove('v3-hover');
+      card.style.setProperty('--v3-rx','0deg');card.style.setProperty('--v3-ry','0deg');
+    };
+    card.addEventListener('pointermove',e=>{
+      if(!fine.matches||reduce.matches||e.pointerType==='touch')return;
+      last={x:e.clientX,y:e.clientY};
+      if(raf)return;
+      raf=requestAnimationFrame(()=>{
+        raf=0;if(!last)return;
+        // offset dimensions keep the tilt stable while the card is transformed.
+        const r=card.getBoundingClientRect();
+        const x=Math.max(0,Math.min(1,(last.x-r.left)/Math.max(1,r.width)));
+        const y=Math.max(0,Math.min(1,(last.y-r.top)/Math.max(1,r.height)));
+        card.style.setProperty('--v3-mx',(x*100)+'%');card.style.setProperty('--v3-my',(y*100)+'%');
+        card.style.setProperty('--v3-rx',((.5-y)*9)+'deg');card.style.setProperty('--v3-ry',((x-.5)*10)+'deg');
+        card.classList.add('v3-hover');
+      });
+    },{passive:true});
+    card.addEventListener('pointerleave',clear);card.addEventListener('pointercancel',clear);
+    card.addEventListener('focusin',clear);
+    reduce.addEventListener?.('change',clear);fine.addEventListener?.('change',clear);
+  });
+  const spot=document.getElementById('v3-spotlight');
+  let spotFrame=0,sx=-600,sy=-600;
+  document.addEventListener('pointermove',e=>{
+    if(!fine.matches||reduce.matches||e.pointerType==='touch')return;
+    sx=e.clientX-220;sy=e.clientY-220;
+    if(spotFrame)return;
+    spotFrame=requestAnimationFrame(()=>{spotFrame=0;spot.style.transform='translate3d('+sx+'px,'+sy+'px,0)';spot.classList.add('v3-visible');});
+  },{passive:true});
+  const hideSpot=()=>{if(spotFrame)cancelAnimationFrame(spotFrame);spotFrame=0;spot.classList.remove('v3-visible');};
+  document.documentElement.addEventListener('pointerleave',hideSpot);
+  window.addEventListener('blur',hideSpot);reduce.addEventListener?.('change',hideSpot);fine.addEventListener?.('change',hideSpot);
+  // A scroll-position trace visually connects actual career entries.
+  const timeline=document.querySelector('.journey-timeline');
+  if(timeline){
+    timeline.classList.add('v3-progressive');
+    let queued=false;
+    const update=()=>{
+      queued=false;
+      const r=timeline.getBoundingClientRect();
+      const marker=innerHeight*.72;
+      const progress=reduce.matches?1:Math.max(0,Math.min(1,(marker-r.top)/Math.max(r.height,1)));
+      timeline.style.setProperty('--v3-line-progress',String(progress));
+      [...timeline.querySelectorAll('.journey-entry')].forEach(el=>el.classList.toggle('v3-passed',reduce.matches||el.getBoundingClientRect().top<marker));
+    };
+    const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+    document.addEventListener('toggle',schedule,true);reduce.addEventListener?.('change',schedule);update();
+  }
+  reduce.addEventListener?.('change',()=>{
+    if(reduce.matches)reveals.forEach(el=>el.classList.remove('v3-await','v3-enter'));
+    neon.forEach(el=>el.classList.toggle('v3-in-view',!reduce.matches&&fine.matches&&!document.hidden&&visible(el)));
+  });
+})();
+
+(() => {
+  const canvas=document.getElementById('v3-network');
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const reduce=window.portfolioMotion;
+  const fine=matchMedia('(hover: hover) and (pointer: fine)');
+  let width=0,height=0,dpr=1,points=[],raf=0,last=0;
+  // Deterministic node positions prevent random flashing on resize/theme changes.
+  function seed(i,k){const v=Math.sin(i*121.37+k*47.71)*43758.5453;return v-Math.floor(v);}
+  function resize(){
+    width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=width<760?23:Math.min(50,Math.max(28,Math.round(width*height/30000)));
+    points=Array.from({length:count},(_,i)=>({x:seed(i,1)*width,y:seed(i,2)*height,vx:(seed(i,3)-.5)*.85,vy:(seed(i,4)-.5)*.85,r:i%8===0?2:1}));
+    draw();start();
+  }
+  function draw(){
+    ctx.clearRect(0,0,width,height);
+    if(reduce.matches)return;
+    const light=document.documentElement.dataset.theme==='light';
+    const rgb=light?'9,111,142':'52,217,239';
+    const secondary=light?'105,73,170':'160,125,250';
+    const range=Math.min(190,width*.25);
+    for(let i=0;i<points.length;i++){
+      const a=points[i];
+      for(let j=i+1;j<points.length;j++){
+        const b=points[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+        if(d2>range*range)continue;
+        const opacity=(1-Math.sqrt(d2)/range)*(light?.20:.27);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineWidth=.65;
+        ctx.strokeStyle='rgba('+rgb+','+opacity+')';ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+      ctx.fillStyle='rgba('+(i%5===0?secondary:rgb)+','+(light?.45:.62)+')';ctx.fill();
+    }
+  }
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  function frame(now){
+    raf=0;
+    if(reduce.matches||!fine.matches||document.hidden)return;
+    if(now-last>48){
+      points.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;p.x=Math.max(0,Math.min(width,p.x));p.y=Math.max(0,Math.min(height,p.y));});
+      draw();last=now;
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    if(reduce.matches||!fine.matches||document.hidden){stop();draw();return;}
+    if(!raf)raf=requestAnimationFrame(frame);
+  }
+  let timer;
+  addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(resize,120);},{passive:true});
+  document.addEventListener('visibilitychange',start);
+  reduce.addEventListener?.('change',start);fine.addEventListener?.('change',start);
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  resize();
 })();
 
 </script>
