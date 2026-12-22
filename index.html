@@ -545,6 +545,41 @@ html[data-motion="paused"] #v3-spotlight{display:none;}
   }
 }
 
+
+/* Independent projects and certifications */
+.projects-section,.certifications-section{padding:66px 0;border-top:1px solid var(--border);background:linear-gradient(150deg,var(--grid),transparent 60%)}
+.project-grid,.cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.project-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:100%;border-radius:20px}
+.project-preview{display:block;overflow:hidden;aspect-ratio:16/9;background:var(--panel2);border-bottom:1px solid var(--border)}
+.project-preview img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.project-card:hover .project-preview img{transform:scale(1.025)}
+.project-content{padding:24px;display:flex;flex-direction:column;gap:13px;flex:1}
+.project-platform{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:12px;font-weight:650}
+.project-platform img{background:#fff;padding:3px;border-radius:6px;object-fit:contain}
+.project-content h3{font-size:clamp(20px,2.2vw,29px);line-height:1.22;margin:0;letter-spacing:-.035em}
+.project-content p{font-size:14px;color:var(--body);margin:0}
+.project-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.project-metrics>div{background:var(--panel2);border:1px solid var(--border);padding:12px;border-radius:10px;min-width:0}
+.project-metrics strong{display:block;font-size:22px;color:var(--accent);line-height:1.25;letter-spacing:-.035em}
+.project-metrics small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px}
+.project-tags span{font-size:11px;color:var(--accent);border:1px solid var(--border);background:var(--panel2);border-radius:20px;padding:3px 9px}
+.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
+.project-actions .primary{flex:1}
+.cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cert-card{padding:14px;display:flex;flex-direction:column;gap:12px}
+.cert-preview{aspect-ratio:4/3;background:var(--panel2);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.cert-preview img,.cert-preview iframe{width:100%;height:100%;object-fit:contain;border:0;display:block}
+.cert-card h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.cert-card p{margin:0;font-size:12px;color:var(--muted)}
+.cert-card .project-actions{padding-top:0}
+.cert-status{font-size:14px;color:var(--muted);margin:0}
+@media(min-width:1151px){body>header nav{gap:13px}body>header .header-end{gap:12px}}
+@media(max-width:900px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.projects-section,.certifications-section{padding:42px 0}.project-grid,.cert-grid{grid-template-columns:1fr}.project-content{padding:17px}}
+html[data-motion="paused"] .project-preview img{transition:none}
+@media(prefers-reduced-motion:reduce){.project-preview img{transition:none}}
+
 </style>
 </head>
 <body>
@@ -554,7 +589,7 @@ html[data-motion="paused"] #v3-spotlight{display:none;}
   <div class="wrap header-inner">
     <a class="brand" href="#home" aria-label="Mahesh Choudhary, home"><span class="brand-mark" aria-hidden="true">MC.</span><span class="brand-name">Mahesh Choudhary</span></a>
     <div class="header-end">
-      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a><a href="#expertise">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#value">Value</a><a href="#impact">Impact</a><a href="#projects">Projects</a><a href="#expertise">Skills</a><a href="#journey">Journey</a><a href="#certifications">Credentials</a><a href="#contact">Contact</a></nav>
       <button class="command-button" id="command-open" type="button" aria-label="Open quick navigation">⌕ &nbsp; Ctrl K</button><button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to light theme"><span class="theme-symbol" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -686,6 +721,17 @@ html[data-motion="paused"] #v3-spotlight{display:none;}
       <p class="impact-note">These solutions were developed during employment. To respect organizational confidentiality, proprietary code, internal data and live systems are not publicly shared. The figures reflect reported business outcomes.</p>
     </div>
   </section>
+  <section class="projects-section" id="projects" aria-labelledby="projects-title"><div class="wrap">
+<div class="section-heading"><h2 id="projects-title">Independent <span class="accent">projects.</span></h2><p>Explore the business problem, analytical approach, findings and recommendations behind each solution.</p></div>
+<div class="project-grid"><article class="card project-card" id="sales-analytics">
+ <a class="project-preview" href="projects/sales-analytics/index.html" aria-label="Explore Retail Sales Intelligence &amp; Forecasting"><img src="projects/sales-analytics/sales-overview.webp" alt="Retail Sales Intelligence &amp; Forecasting Power BI report preview" loading="lazy" width="1296" height="728"></a>
+ <div class="project-content"><div class="project-platform"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNjMwcHgiIGhlaWdodD0iNjMwcHgiIHZpZXdCb3g9IjAgMCA2MzAgNjMwIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPCEtLSBHZW5lcmF0b3I6IFNrZXRjaCA1My4yICg3MjY0MykgLSBodHRwczovL3NrZXRjaGFwcC5jb20gLS0+CiAgICA8dGl0bGU+UEJJIExvZ288L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTEiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRUJCQjE0IiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNCMjU0MDAiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IHgxPSI1MCUiIHkxPSIwJSIgeDI9IjUwJSIgeTI9IjEwMCUiIGlkPSJsaW5lYXJHcmFkaWVudC0yIj4KICAgICAgICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0Y5RTU4MyIgb2Zmc2V0PSIwJSI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjREU5ODAwIiBvZmZzZXQ9IjEwMCUiPjwvc3RvcD4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDxwYXRoIGQ9Ik0zNDYsNjA0IEwzNDYsNjMwIEwzMjAsNjMwIEwxNTMsNjMwIEMxMzguNjQwNTk3LDYzMCAxMjcsNjE4LjM1OTQwMyAxMjcsNjA0IEwxMjcsMTgzIEMxMjcsMTY4LjY0MDU5NyAxMzguNjQwNTk3LDE1NyAxNTMsMTU3IEwzMjAsMTU3IEMzMzQuMzU5NDAzLDE1NyAzNDYsMTY4LjY0MDU5NyAzNDYsMTgzIEwzNDYsNjA0IFoiIGlkPSJwYXRoLTMiPjwvcGF0aD4KICAgICAgICA8ZmlsdGVyIHg9Ii05LjElIiB5PSItNi4zJSIgd2lkdGg9IjEzNi41JSIgaGVpZ2h0PSIxMTYuOSUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgaWQ9ImZpbHRlci00Ij4KICAgICAgICAgICAgPGZlT2Zmc2V0IGR4PSIyMCIgZHk9IjEwIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIj48L2ZlT2Zmc2V0PgogICAgICAgICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMCIgaW49InNoYWRvd09mZnNldE91dGVyMSIgcmVzdWx0PSJzaGFkb3dCbHVyT3V0ZXIxIj48L2ZlR2F1c3NpYW5CbHVyPgogICAgICAgICAgICA8ZmVDb2xvck1hdHJpeCB2YWx1ZXM9IjAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgMCAwIDAgMC4wNTMwMjExOTc2IDAiIHR5cGU9Im1hdHJpeCIgaW49InNoYWRvd0JsdXJPdXRlcjEiPjwvZmVDb2xvck1hdHJpeD4KICAgICAgICA8L2ZpbHRlcj4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTUiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRjlFNjhCIiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNGM0NEMzIiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8L2RlZnM+CiAgICA8ZyBpZD0iUEJJLUxvZ28iIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJHcm91cCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzcuNTAwMDAwLCAwLjAwMDAwMCkiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiBmaWxsPSJ1cmwoI2xpbmVhckdyYWRpZW50LTEpIiB4PSIyNTYiIHk9IjAiIHdpZHRoPSIyMTkiIGhlaWdodD0iNjMwIiByeD0iMjYiPjwvcmVjdD4KICAgICAgICAgICAgPGcgaWQ9IkNvbWJpbmVkLVNoYXBlIj4KICAgICAgICAgICAgICAgIDx1c2UgZmlsbD0iYmxhY2siIGZpbGwtb3BhY2l0eT0iMSIgZmlsdGVyPSJ1cmwoI2ZpbHRlci00KSIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgICAgICA8dXNlIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtMikiIGZpbGwtcnVsZT0iZXZlbm9kZCIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgPHBhdGggZD0iTTIxOSw2MDQgTDIxOSw2MzAgTDE5Myw2MzAgTDI2LDYzMCBDMTEuNjQwNTk2NSw2MzAgMS43NTg1MTk3NWUtMTUsNjE4LjM1OTQwMyAwLDYwNCBMMCwzNDEgQy0xLjc1ODUxOTc1ZS0xNSwzMjYuNjQwNTk3IDExLjY0MDU5NjUsMzE1IDI2LDMxNSBMMTkzLDMxNSBDMjA3LjM1OTQwMywzMTUgMjE5LDMyNi42NDA1OTcgMjE5LDM0MSBMMjE5LDYwNCBaIiBpZD0iQ29tYmluZWQtU2hhcGUiIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtNSkiPjwvcGF0aD4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==" alt="" width="24" height="24"><span>Power BI · Retail analytics</span></div>
+ <h3>Retail Sales Intelligence &amp; Forecasting</h3><p>Analyze commercial performance and anticipate short-term sales demand.</p><div class="project-metrics"><div><strong>1.56M</strong><small>Sales value</small></div><div><strong>175K</strong><small>Profit</small></div><div><strong>5,901</strong><small>Transaction records</small></div><div><strong>15 days</strong><small>Forecast horizon</small></div></div><div class="project-tags"><span>Sales analytics</span><span>Forecasting</span><span>Power BI</span></div>
+ <div class="project-actions"><a class="btn primary" href="projects/sales-analytics/index.html">Explore case study <span aria-hidden="true">↗</span></a><a class="btn secondary" href="projects/sales-analytics/sales-dashboard.pbix" download>PBIX <span aria-hidden="true">↓</span></a></div></div></article><article class="card project-card" id="hr-analytics">
+ <a class="project-preview" href="projects/hr-analytics/index.html" aria-label="Explore Workforce Intelligence &amp; Employee Attrition"><img src="projects/hr-analytics/hr-overview.webp" alt="Workforce Intelligence &amp; Employee Attrition Power BI report preview" loading="lazy" width="1296" height="728"></a>
+ <div class="project-content"><div class="project-platform"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNjMwcHgiIGhlaWdodD0iNjMwcHgiIHZpZXdCb3g9IjAgMCA2MzAgNjMwIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPCEtLSBHZW5lcmF0b3I6IFNrZXRjaCA1My4yICg3MjY0MykgLSBodHRwczovL3NrZXRjaGFwcC5jb20gLS0+CiAgICA8dGl0bGU+UEJJIExvZ288L3RpdGxlPgogICAgPGRlc2M+Q3JlYXRlZCB3aXRoIFNrZXRjaC48L2Rlc2M+CiAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTEiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRUJCQjE0IiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNCMjU0MDAiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IHgxPSI1MCUiIHkxPSIwJSIgeDI9IjUwJSIgeTI9IjEwMCUiIGlkPSJsaW5lYXJHcmFkaWVudC0yIj4KICAgICAgICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0Y5RTU4MyIgb2Zmc2V0PSIwJSI+PC9zdG9wPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjREU5ODAwIiBvZmZzZXQ9IjEwMCUiPjwvc3RvcD4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDxwYXRoIGQ9Ik0zNDYsNjA0IEwzNDYsNjMwIEwzMjAsNjMwIEwxNTMsNjMwIEMxMzguNjQwNTk3LDYzMCAxMjcsNjE4LjM1OTQwMyAxMjcsNjA0IEwxMjcsMTgzIEMxMjcsMTY4LjY0MDU5NyAxMzguNjQwNTk3LDE1NyAxNTMsMTU3IEwzMjAsMTU3IEMzMzQuMzU5NDAzLDE1NyAzNDYsMTY4LjY0MDU5NyAzNDYsMTgzIEwzNDYsNjA0IFoiIGlkPSJwYXRoLTMiPjwvcGF0aD4KICAgICAgICA8ZmlsdGVyIHg9Ii05LjElIiB5PSItNi4zJSIgd2lkdGg9IjEzNi41JSIgaGVpZ2h0PSIxMTYuOSUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgaWQ9ImZpbHRlci00Ij4KICAgICAgICAgICAgPGZlT2Zmc2V0IGR4PSIyMCIgZHk9IjEwIiBpbj0iU291cmNlQWxwaGEiIHJlc3VsdD0ic2hhZG93T2Zmc2V0T3V0ZXIxIj48L2ZlT2Zmc2V0PgogICAgICAgICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMCIgaW49InNoYWRvd09mZnNldE91dGVyMSIgcmVzdWx0PSJzaGFkb3dCbHVyT3V0ZXIxIj48L2ZlR2F1c3NpYW5CbHVyPgogICAgICAgICAgICA8ZmVDb2xvck1hdHJpeCB2YWx1ZXM9IjAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgIDAgMCAwIDAgMCAgMCAwIDAgMC4wNTMwMjExOTc2IDAiIHR5cGU9Im1hdHJpeCIgaW49InNoYWRvd0JsdXJPdXRlcjEiPjwvZmVDb2xvck1hdHJpeD4KICAgICAgICA8L2ZpbHRlcj4KICAgICAgICA8bGluZWFyR3JhZGllbnQgeDE9IjUwJSIgeTE9IjAlIiB4Mj0iNTAlIiB5Mj0iMTAwJSIgaWQ9ImxpbmVhckdyYWRpZW50LTUiPgogICAgICAgICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRjlFNjhCIiBvZmZzZXQ9IjAlIj48L3N0b3A+CiAgICAgICAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNGM0NEMzIiIG9mZnNldD0iMTAwJSI+PC9zdG9wPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8L2RlZnM+CiAgICA8ZyBpZD0iUEJJLUxvZ28iIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJHcm91cCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzcuNTAwMDAwLCAwLjAwMDAwMCkiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiBmaWxsPSJ1cmwoI2xpbmVhckdyYWRpZW50LTEpIiB4PSIyNTYiIHk9IjAiIHdpZHRoPSIyMTkiIGhlaWdodD0iNjMwIiByeD0iMjYiPjwvcmVjdD4KICAgICAgICAgICAgPGcgaWQ9IkNvbWJpbmVkLVNoYXBlIj4KICAgICAgICAgICAgICAgIDx1c2UgZmlsbD0iYmxhY2siIGZpbGwtb3BhY2l0eT0iMSIgZmlsdGVyPSJ1cmwoI2ZpbHRlci00KSIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgICAgICA8dXNlIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtMikiIGZpbGwtcnVsZT0iZXZlbm9kZCIgeGxpbms6aHJlZj0iI3BhdGgtMyI+PC91c2U+CiAgICAgICAgICAgIDwvZz4KICAgICAgICAgICAgPHBhdGggZD0iTTIxOSw2MDQgTDIxOSw2MzAgTDE5Myw2MzAgTDI2LDYzMCBDMTEuNjQwNTk2NSw2MzAgMS43NTg1MTk3NWUtMTUsNjE4LjM1OTQwMyAwLDYwNCBMMCwzNDEgQy0xLjc1ODUxOTc1ZS0xNSwzMjYuNjQwNTk3IDExLjY0MDU5NjUsMzE1IDI2LDMxNSBMMTkzLDMxNSBDMjA3LjM1OTQwMywzMTUgMjE5LDMyNi42NDA1OTcgMjE5LDM0MSBMMjE5LDYwNCBaIiBpZD0iQ29tYmluZWQtU2hhcGUiIGZpbGw9InVybCgjbGluZWFyR3JhZGllbnQtNSkiPjwvcGF0aD4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==" alt="" width="24" height="24"><span>Power BI · People analytics</span></div>
+ <h3>Workforce Intelligence &amp; Employee Attrition</h3><p>Identify employee attrition patterns and support targeted retention decisions.</p><div class="project-metrics"><div><strong>1,470</strong><small>Unique employees</small></div><div><strong>38</strong><small>Data attributes</small></div><div><strong>237</strong><small>Departures</small></div><div><strong>16.1%</strong><small>Attrition rate</small></div></div><div class="project-tags"><span>HR analytics</span><span>Attrition analysis</span><span>Power BI</span></div>
+ <div class="project-actions"><a class="btn primary" href="projects/hr-analytics/index.html">Explore case study <span aria-hidden="true">↗</span></a><a class="btn secondary" href="projects/hr-analytics/hr-dashboard.pbix" download>PBIX <span aria-hidden="true">↓</span></a></div></div></article></div></div></section>
   <section class="expertise-section" id="expertise" aria-labelledby="expertise-title">
     <div class="wrap">
       <div class="section-heading">
@@ -773,6 +819,8 @@ html[data-motion="paused"] #v3-spotlight{display:none;}
     </div>
   </section>
   <!-- Future sections: projects and AI (insert above contact). -->
+  <section class="certifications-section" id="certifications" aria-labelledby="cert-title"><div class="wrap"><div class="section-heading"><h2 id="cert-title">Certifications <span class="accent">&amp; credentials.</span></h2><p>Professional learning and technical credentials, with supporting documents available to review.</p></div>
+<div id="cert-grid" class="cert-grid"></div><p id="cert-status" class="cert-status" role="status">Loading credentials…</p></div></section>
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="section-heading">
@@ -800,7 +848,7 @@ html[data-motion="paused"] #v3-spotlight{display:none;}
 <dialog class="command-dialog" id="command-dialog" aria-label="Quick navigation">
   <div class="command-head"><input id="command-search" type="search" placeholder="Jump to a section…" aria-label="Search navigation"><button class="command-close" id="command-close" type="button" aria-label="Close quick navigation">Esc</button></div>
   <div class="command-list" id="command-list">
-    <a href="#home">Home <small>↵</small></a><a href="#approach">Analytical approach <small>↵</small></a><a href="#value">The value I bring <small>↵</small></a><a href="#impact">Business impact <small>↵</small></a><a href="#expertise">Technical expertise <small>↵</small></a><a href="#journey">Professional journey <small>↵</small></a><a href="#contact">Contact &amp; resume <small>↵</small></a><button type="button" id="command-theme">Switch theme <small>☀ / ☾</small></button>
+    <a href="#home">Home <small>↵</small></a><a href="#approach">Analytical approach <small>↵</small></a><a href="#value">The value I bring <small>↵</small></a><a href="#impact">Business impact <small>↵</small></a><a href="#projects">Independent projects <small>↵</small></a><a href="#expertise">Technical expertise <small>↵</small></a><a href="#journey">Professional journey <small>↵</small></a><a href="#certifications">Certifications <small>↵</small></a><a href="#contact">Contact &amp; resume <small>↵</small></a><button type="button" id="command-theme">Switch theme <small>☀ / ☾</small></button>
   </div>
 </dialog>
 <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Mahesh Choudhary</span><a href="https://github.com/maheshchoudhary-analytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
@@ -1111,8 +1159,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 (() => {
   const reduce=window.portfolioMotion;
   const fine=matchMedia('(hover: hover) and (pointer: fine)');
-  const cards=[...document.querySelectorAll('.hero-scale .card,.approach-section .mini,.value-card,.impact-card,.expertise-card,.journey-card,.contact-card,.contact-resume')];
-  const reveals=[...document.querySelectorAll('.hero-scale .card,.approach-section .card,.toolkit-inner,.section-heading,.value-card,.impact-card,.expertise-card,.business-skills,.journey-entry,.contact-resume,.contact-card')];
+  const cards=[...document.querySelectorAll('.hero-scale .card,.approach-section .mini,.value-card,.impact-card,.expertise-card,.journey-card,.contact-card,.contact-resume,.project-card')];
+  const reveals=[...document.querySelectorAll('.hero-scale .card,.approach-section .card,.toolkit-inner,.section-heading,.value-card,.impact-card,.expertise-card,.business-skills,.journey-entry,.contact-resume,.contact-card,.project-card')];
   const neon=[...document.querySelectorAll('.value-feature,.impact-card.featured,.journey-entry.current .journey-card,.contact-resume')];
   const visible=(el)=>{const r=el.getBoundingClientRect();return r.bottom>0 && r.top<innerHeight;};
   if ('IntersectionObserver' in window) {
@@ -1264,5 +1312,56 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 
 </script>
+
+<script>
+/* Certificates: read public repository folder automatically, with a local manifest fallback.
+   Add PDF/JPG/JPEG/PNG/WEBP files directly in certificates/.
+   Optional manifest entries add title, issuer, date and verificationUrl. */
+(async()=>{
+ const grid=document.getElementById('cert-grid'), status=document.getElementById('cert-status');
+ const valid=/^[^/]+\.(pdf|png|jpe?g|webp)$/i;
+ const manifest=new Map();
+ let list=[], automatic=false;
+ try {
+  const r=await fetch('certificates/manifest.json',{cache:'no-cache'});
+  if(r.ok){const data=await r.json(); if(Array.isArray(data))data.forEach(x=>{if(x&&typeof x.file==='string'&&valid.test(x.file))manifest.set(x.file,x);});}
+ }catch{}
+ // GitHub Pages project or user site: derive owner/repo from URL. No tokens or secrets.
+ if(location.hostname.endsWith('.github.io')){
+  const owner=location.hostname.slice(0,-10);
+  const slug=location.pathname.split('/').filter(Boolean)[0];
+  const repo=slug&&!slug.endsWith('.html')?slug:location.hostname;
+  try{
+   const controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),5000);
+   try{
+    const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/contents/certificates',{signal:controller.signal});
+    if(r.ok){const data=await r.json();if(Array.isArray(data)){automatic=true;list=data.filter(x=>x.type==='file'&&valid.test(x.name)).map(x=>x.name);}}
+   }finally{clearTimeout(timeout);}
+  }catch{}
+ }
+ const files=[...new Set([...list,...manifest.keys()])].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt)el.textContent=txt;return el;};
+ const link=(text,url,cls)=>{const a=make('a',cls,text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
+ for(const file of files){
+  const meta=manifest.get(file)||{}, name=meta.title||file.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+  const url='certificates/'+encodeURIComponent(file), card=make('article','card cert-card'), preview=make('div','cert-preview');
+  if(/\.pdf$/i.test(file)){
+   const frame=make('iframe');frame.src=url+'#toolbar=0&navpanes=0&view=Fit';frame.title=name+' PDF preview';frame.loading='lazy';preview.append(frame);
+  }else{
+   const a=link('',url,'');a.style.width='100%';a.style.height='100%';
+   const img=make('img');img.src=url;img.alt=name;img.loading='lazy';a.append(img);preview.append(a);
+   img.addEventListener('error',()=>{preview.replaceChildren(link('Open certificate file',url,'btn secondary'));},{once:true});
+  }
+  card.append(preview,make('h3','',name));
+  const info=[meta.issuer,meta.date].filter(x=>typeof x==='string'&&x).join(' · ');if(info)card.append(make('p','',info));
+  const actions=make('div','project-actions');actions.append(link('View certificate ↗',url,'btn secondary'));
+  if(typeof meta.verificationUrl==='string'){try{const v=new URL(meta.verificationUrl);if(v.protocol==='https:')actions.append(link('Verify ↗',v.href,'btn secondary'));}catch{}}
+  card.append(actions);grid.append(card);
+ }
+ if(files.length)status.hidden=true;
+ else status.textContent=automatic?'No certificates have been published yet.':'Credentials will be available here once published.';
+})().catch(()=>{document.getElementById('cert-status').textContent='Credentials are temporarily unavailable.';});
+</script>
+
 </body>
 </html>
